@@ -56,12 +56,12 @@
   },
   {
     "path": "README.md",
-    "sha256": "0437659b5f7286798c6e4c70a94e5ae81e4245c9f3cde5857ab09763069515d5",
+    "sha256": "2e75f54acc9aaa5b4435713ba1108186c7a006124c8c5d7be322d9e2d0f0306a",
     "purpose": "Spanish installation, security, usage and validation documentation"
   },
   {
     "path": "README.en.md",
-    "sha256": "dad61c1170afe09f4b78edbb86c4e7393a1167a306ade9a50662e1d4d94d117a",
+    "sha256": "163b42372beaaccde71b405788583e6a86006dec645a796fb2865080c1450d62",
     "purpose": "English installation, security, usage and validation documentation"
   }
 ]
