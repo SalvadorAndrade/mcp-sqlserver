@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_revision": 1,
+  "project": {
+    "id": "mcp-sql-mvp-001",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-sqlserver.git"
+  },
+  "criteria": [
+    {
+      "id": "AC-001",
+      "revision": 1,
+      "namespace": {
+        "kind": "sprint",
+        "scope": "S001"
+      },
+      "mandatory": true,
+      "validation_methods": [
+        "automated",
+        "integration",
+        "documentary"
+      ],
+      "applicability": "applicable",
+      "statement": "Build TypeScript in strict mode on Node.js 24.",
+      "evidence": [
+        {
+          "path": "docs/planning/acceptance.md",
+          "sha256": "e1b10b3a83737ef51a6c8e52571c0e8af0cc2137fa13d65744160cef71992d0a"
+        }
+      ]
+    },
+    {
+      "id": "AC-002",
+      "revision": 1,
+      "namespace": {
+        "kind": "sprint",
+        "scope": "S001"
+      },
+      "mandatory": true,
+      "validation_methods": [
+        "automated",
+        "integration",
+        "documentary"
+      ],
+      "applicability": "applicable",
+      "statement": "Start the MCP server over stdio with logs on stderr.",
+      "evidence": [
+        {
+          "path": "docs/planning/acceptance.md",
+          "sha256": "e1b10b3a83737ef51a6c8e52571c0e8af0cc2137fa13d65744160cef71992d0a"
+        }
+      ]
+    },
+    {
+      "id": "AC-003",
+      "revision": 1,
+      "namespace": {
+        "kind": "sprint",
+        "scope": "S001"
+      },
+      "mandatory": true,
+      "validation_methods": [
+        "automated",
+        "integration",
+        "documentary"
+      ],
+      "applicability": "applicable",
+      "statement": "Connect to a compatible SQL Server 2022 test instance.",
+      "evidence": [
+        {
+          "path": "docs/planning/acceptance.md",
+          "sha256": "e1b10b3a83737ef51a6c8e52571c0e8af0cc2137fa13d65744160cef71992d0a"
+        }
+      ]
+    },
+    {
+      "id": "AC-004",
+      "revision": 1,
+      "namespace": {
+        "kind": "sprint",
+        "scope": "S001"
+      },
+      "mandatory": true,
+      "validation_methods": [
+        "automated",
+        "integration",
+        "documentary"
+      ],
+      "applicability": "applicable",
+      "statement": "Discover the 20 approved tools and input schemas over MCP.",
+      "evidence": [
+        {
+          "path": "docs/planning/acceptance.md",
+          "sha256": "e1b10b3a83737ef51a6c8e52571c0e8af0cc2137fa13d65744160cef71992d0a"
+        }
+      ]
+    },
+    {
+      "id": "AC-005",
+      "revision": 1,
+      "namespace": {
+        "kind": "sprint",
+        "scope": "S001"
+      },
+      "mandatory": true,
+      "validation_methods": [
+        "automated",
+        "integration",
+        "documentary"
+      ],
+      "applicability": "applicable",
+      "statement": "Run get_server_info against a real SQL Server test instance.",
+      "evidence": [
+        {
+          "path": "docs/planning/acceptance.md",
+          "sha256": "e1b10b3a83737ef51a6c8e52571c0e8af0cc2137fa13d65744160cef71992d0a"
+        }
+      ]
+    },
+    {
+      "id": "AC-006",
+      "revision": 1,
+      "namespace": {
+        "kind": "sprint",
+        "scope": "S001"
+      },
+      "mandatory": true,
+      "validation_methods": [
+        "automated",
+        "integration",
+        "documentary"
+      ],
+      "applicability": "applicable",
+      "statement": "Confirm the dedicated diagnostic principal cannot write demo data.",
+      "evidence": [
+        {
+          "path": "docs/planning/acceptance.md",
+          "sha256": "e1b10b3a83737ef51a6c8e52571c0e8af0cc2137fa13d65744160cef71992d0a"
+        }
+      ]
+    },
+    {
+      "id": "AC-007",
+      "revision": 1,
+      "namespace": {
+        "kind": "sprint",
+        "scope": "S001"
+      },
+      "mandatory": true,
+      "validation_methods": [
+        "automated",
+        "integration",
+        "documentary"
+      ],
+      "applicability": "applicable",
+      "statement": "Distinguish Query Store history from volatile DMV and plan-cache statistics.",
+      "evidence": [
+        {
+          "path": "docs/planning/acceptance.md",
+          "sha256": "e1b10b3a83737ef51a6c8e52571c0e8af0cc2137fa13d65744160cef71992d0a"
+        }
+      ]
+    }
+  ]
+}

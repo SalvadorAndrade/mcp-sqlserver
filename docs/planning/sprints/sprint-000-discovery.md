@@ -1,8 +1,15 @@
 # Sprint 000 — Discovery & Architecture
 
 **GoalSpec:** MCP-SQL-MVP-001
-**Estado:** discovery documentada; checkpoint y handoff SpecForge guardados localmente; no se autoriza implementación.
+**Estado:** decisiones de Discovery resueltas para Sprint 001; la dependencia x86-64 se reclasificó como validación final. El registro histórico del checkpoint inicial se conserva sin edición.
 **Presupuesto adicional:** USD 0.
+
+## Resolución del Product Owner — 2026-12-01
+
+- Sprint 001 quedó autorizado. El desarrollo puede realizarse en macOS ARM64; una instancia SQL Server 2022 compatible, local o remota y solo de pruebas, es dependencia de validación final.
+- Se aprueba conceptualmente el principal dedicado de mínimo privilegio. La matriz de permisos efectivos por consulta está en [`docs/architecture/permissions.md`](../../architecture/permissions.md); su comprobación sobre motor real sigue pendiente.
+- Se aprobaron configuración, catálogo de 20 herramientas y stack pinneado. SpecForge mantiene la distinción entre resolución declarada y gates evaluados; esta nota no concede permisos de motor ni reemplaza gates.
+- No contratar VM, instalar emulación, cambiar complejamente el sistema operativo, hacer push, merge, publicación, tag o release final.
 
 ## Stack propuesto
 
@@ -18,7 +25,7 @@
 | Transporte | MCP stdio | Logs solo por stderr para preservar el canal del protocolo. |
 | Demo | SQL Server 2022 Developer + Docker Compose | Developer se limita a desarrollo/demo; el contenedor SQL Server requiere host Linux x86-64 soportado. |
 
-Las versiones anteriores son una captura de metadatos consultada el 30-11-2026, no un lockfile. Se fijarán y comprobarán con Node 24 al autorizar Sprint 001. La máquina actual usa Node 25.7.0.
+Las versiones del stack se verificaron en el registry npm antes de instalarse y quedaron fijadas en `package.json` y `package-lock.json`. La instalación reproducible y build se comprobaron con Node.js 24.22.3. La versión real del host por defecto no define la versión usada en estas validaciones.
 
 ## Arquitectura propuesta
 
@@ -60,13 +67,13 @@ Se conservan 20 nombres. `get_top_queries` responde ranking; `get_query_statisti
 
 ## Permisos candidatos
 
-El login de ejecución será dedicado, no `sa`, no `sysadmin` ni `db_owner`. El alcance ideal es allowlist de bases y solo permisos de lectura requeridos. Para SQL Server 2022 se propone evaluar `VIEW SERVER PERFORMANCE STATE` para DMVs de servidor y `VIEW DATABASE PERFORMANCE STATE` por cada base objetivo. Se verificarán permisos de vistas de catálogo, Query Store y Extended Events por herramienta. No se autoriza conceder permisos hasta que el usuario acepte la matriz concreta. No se usarán escrituras ni SQL arbitrario.
+El login de ejecución será dedicado, no `sa`, no `sysadmin` ni `db_owner`. La resolución aprueba conceptualmente grants de mínimo privilegio por consulta: `CONNECT SQL`, `CONNECT`, `VIEW DEFINITION`, `VIEW SERVER PERFORMANCE STATE` y `VIEW DATABASE PERFORMANCE STATE`, solo según necesidad y alcance descritos en la matriz. Los grants efectivos en SQL Server 2022 siguen pendientes; no se usa ningún rol amplio.
 
 ## Docker y arquitectura
 
 Compose incluirá SQL Server Developer, inicialización de una base sintética pequeña con Query Store configurado `READ_WRITE`, el login de diagnóstico y el MCP. El login administrativo requerido para crear la demo será usado únicamente por una inicialización one-shot; el contenedor MCP recibe solo la credencial de diagnóstico. Puerto de SQL limitado a loopback en demo. `.env.example` tendrá valores ficticios.
 
-La estación reporta Darwin ARM64 y Docker Linux `aarch64`. Microsoft soporta SQL Server Linux en contenedor sobre Linux x86-64 Intel/AMD, no ARM64 ni emulación; por ello no se puede afirmar que la validación SQL local sea soportada. Se requiere una VM/host x86-64 sin costo. Ejecutar emulación queda fuera de los criterios de compatibilidad.
+La estación reporta Darwin ARM64 y Docker Linux `aarch64`. La implementación y revisión de Compose no dependen de x86-64. Microsoft publica SQL Server Linux en contenedor para x86-64; por ello la ejecución SQL local no se afirmará en ARM64 y la validación real queda para una instancia compatible de pruebas. No se contratará VM ni se instalará emulación.
 
 ## Investigación puntual
 
@@ -82,8 +89,8 @@ No se realizó benchmark ni se infieren cifras de rendimiento.
 
 | Sprint | Estado | Entrega prevista |
 |---|---|---|
-| 000 — Discovery & Architecture | Autorizado, actual | Alcance, alternativas, stack, arquitectura, gates y handoff. |
-| 001 — Implementation & Release | Propuesto, no autorizado | Servidor, herramientas, Docker demo, seis checks básicos, README español/inglés, identidad visual y preparación v0.1.0. No publicar ni mergear sin autorización posterior. |
+| 000 — Discovery & Architecture | Resuelto | Alcance, stack, seguridad, decisiones de configuración, reclasificación de validación y handoff. |
+| 001 — Implementation & Release preparation | Autorizado | Servidor, herramientas, Docker demo, checks proporcionales, README bilingüe e identidad visual. Sin merge, publicación, tag o release final mientras falte validación SQL y autorización explícita. |
 
 ## Criterios de aceptación de Sprint 001
 
@@ -99,21 +106,10 @@ Las validaciones 1–6 aún no se han ejecutado. Las pruebas no excederán estos
 
 ## Decisiones pendientes antes de Sprint 001
 
-**Bloqueantes**
-
-1. Identificar un host/VM x86-64 con Docker y Compose sin costo, o ajustar el criterio de conexión/validación. No se recomienda marcar emulación ARM como soporte.
-2. Aceptar/revisar los grants mínimos SQL Server 2022 y la matriz permisos-herramienta antes de construir el usuario demo.
-
-**No bloqueantes para el diseño inicial; fijar en Sprint 001**
-
-3. Confirmar allowlist por defecto (recomendación: sí, excluir `master`).
-4. Confirmar texto SQL y execution plans ocultos por defecto (recomendación: sí).
-5. Fijar ventana y filas por defecto (propuesta inicial: 24 horas y máximo 20 filas; límites absolutos internos).
-6. Mantener separados ranking y detalle de query (`get_top_queries` / `get_query_statistics`).
-7. Confirmar una sola instancia SQL configurada por entorno (recomendación: sí).
+**Resuelto por el Product Owner:** host compatible pospuesto a validación final; modelo conceptual de permisos mínimos aprobado; allowlist configurada; SQL text/planes apagados por defecto; ventana 24 h con máximo 30 días; 20 resultados por defecto y máximo 100; ranking y detalle separados; una instancia por proceso. Verificación de permisos y conexión real permanecen como validación obligatoria antes del cierre.
 
 ## Gate de SpecForge y estado
 
-El brief pasó validación semántica inicial sin errores de esquema ni contradicciones; `discover` devolvió `NEEDS_INPUT` por dos preguntas bloqueantes: host x86-64 soportado y aprobación de permisos. La generación del catálogo de bootstrap está validada, pero sus tres perfiles disponibles no incluyen un starter Node MCP greenfield. Por ello no se elige ni se aplica un perfil incompatible. No se modifica SpecForge ni se crea código de aplicación en Sprint 000.
+El brief original pasó validación semántica inicial sin errores estructurales ni contradicciones, pero `NEEDS_INPUT` por dos preguntas que el Product Owner resolvió posteriormente. La decisión actual se incorporó al Discovery y al perfil de readiness, sin cambiar SpecForge. Los gates se vuelven a evaluar para Sprint 001 y se reportan en el checkpoint de cierre con su estado real; la autorización del Product Owner no se presenta como `readiness_granted`.
 
 El CLI oficial v0.1.0 guardó checkpoint y handoff localmente después de crear un commit Git base de documentación. Los artefactos se conservarán en `.specforge/context/`; no se hará push. La revisión final de contexto y su estado Git forman parte del handoff.

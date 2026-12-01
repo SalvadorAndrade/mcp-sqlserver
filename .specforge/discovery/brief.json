@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "project": {
-    "id": "MCP-SQL-MVP-001",
+    "id": "mcp-sql-mvp-001",
     "name": "MCP SQL Server — Lightweight MVP",
     "objective": "Construir un servidor MCP stdio de solo lectura para Microsoft SQL Server, con descubrimiento, observabilidad, diagnóstico, análisis histórico mediante Query Store y recomendaciones explicables de optimización.",
     "problem": "Los agentes de IA carecen de una interfaz segura, acotada y especializada para entender el estado operativo e investigar rendimiento en SQL Server sin ejecutar SQL arbitrario ni alterar la base.",
@@ -17,13 +17,14 @@
       "Use native SQL Server DMVs, DMFs, catalog views and Query Store; do not implement a custom historical collector.",
       "Return structured results with source, observation time, scope/window, limitations, truncation and permission/feature availability where applicable.",
       "Never accept or execute arbitrary SQL, DDL or DML; only fixed, reviewed, parameterized diagnostic queries are allowed.",
-      "Support SQL Server 2022 Developer as the synthetic local demonstration target; distinguish ephemeral plan-cache/cumulative DMV data from persisted Query Store data."
+      "Support SQL Server 2022 Developer as the synthetic local demonstration target; distinguish ephemeral plan-cache/cumulative DMV data from persisted Query Store data.",
+      "Use one SQL Server instance per MCP process, configurable database allowlist, explicit SQL-text/plan opt-ins, bounded 24-hour default/30-day maximum history, bounded 20/100 result limits and fixed connection/query timeouts."
     ],
     "non_functional": [
       "Read-only, least privilege, no sa runtime login, no credential logging, bounded results and request timeouts.",
       "TypeScript strict on Node.js 24, official MCP TypeScript SDK, Zod, mssql with its default Tedious driver, stdio transport, Docker Compose and minimal Vitest validation.",
       "All stdio logs go to stderr; MCP responses are structured and avoid exposing SQL text/plan payloads unless explicitly necessary and bounded.",
-      "Additional budget USD 0; no paid services, deployment, remote telemetry or external AI API."
+      "Additional budget USD 0; no paid services, deployment, remote telemetry or external AI API. A supported SQL Server test instance is a final validation dependency, not an implementation prerequisite."
     ]
   },
   "scope": {
@@ -39,42 +40,43 @@
     ],
     "exclusions": [
       "Arbitrary SQL, write tools, DDL/DML, dashboard, HTTP transport, frontend, external AI APIs, secondary database, custom historical collectors, alerts, permanent infrastructure, exhaustive benchmarks, broad compatibility matrix, shared library, complex CI/CD.",
-      "Publishing the repository, merging to main, starting Sprint 001 implementation, or claiming compatibility/results not actually tested."
+      "Publishing the repository, merging to main, creating a tag/final release before mandatory validation, or claiming compatibility/results not actually tested."
     ]
   },
   "constraints": [
-    "The GitHub repository must remain private during development; do not publish or merge without explicit authorization.",
+      "The GitHub repository must remain private during development; do not publish or merge without explicit authorization.",
     "Use only original project code and dependencies with appropriate licenses.",
-    "Only Sprint 000 Discovery & Architecture is authorized now; stop before implementation pending separate approval.",
+      "Sprint 001 implementation was explicitly authorized by the Product Owner on 2026-12-01; do not push, merge, publish, tag or final-release without separate authorization.",
     "No sa account for the MCP connection; runtime principal is dedicated and read-only through grants.",
     "Use a maximum of two sprints, subject to mandatory SpecForge gates; avoid unsupported profile/bootstrap workarounds.",
-    "Host currently reports macOS arm64; Microsoft does not support SQL Server Linux containers on ARM64 or under emulation."
+      "Implement on macOS ARM64 without emulator or complex OS changes; real SQL validation may later use a compatible test-only local or remote SQL Server instance.",
+      "A database allowlist limits MCP tool scope only; it is not a SQL Server engine security boundary. VIEW SERVER PERFORMANCE STATE can reveal performance data across databases on the instance."
   ],
   "budget": {"additional_usd": 0},
   "assumptions": [
     "The private repository URL supplied by the owner is the canonical project destination.",
     "The target SQL Server generation for MVP is 2022; no 2017 compatibility claim is in scope unless separately approved.",
     "Query Store is explicitly enabled in the synthetic demo; production targets may have it disabled or unavailable.",
-    "The 20 named tools are the initial candidate inventory; any consolidation must preserve the required capability and be recorded in Sprint 000 decisions.",
+    "The approved 20 tools remain separate; get_top_queries ranks and get_query_statistics provides detail.",
     "Stack version metadata is a point-in-time research result dated 2026-11-30; dependency lockfile and runtime build checks remain for Sprint 001."
   ],
   "open_questions": [
-    {"field":"validation_host","question":"¿Hay una máquina o VM x86-64 con Docker y Docker Compose disponible sin costo para ejecutar SQL Server 2022 en una configuración soportada? En la Mac ARM64 actual Microsoft no soporta el contenedor ni emulación.","blocking":true},
-    {"field":"minimum_permissions","question":"¿Se acepta otorgar al login de diagnóstico VIEW SERVER PERFORMANCE STATE y, en cada base objetivo, VIEW DATABASE PERFORMANCE STATE en SQL Server 2022, además de permisos mínimos de catálogo? La lista final debe verificarse por consulta/herramienta.","blocking":true},
-    {"field":"scope_database_access","question":"¿El MVP debe descubrir todas las bases accesibles del servidor o limitarse a bases allowlist configuradas por el operador? Recomendación inicial: allowlist/demo y master excluida de herramientas de datos.","blocking":false},
-    {"field":"query_text_policy","question":"¿Se acepta ocultar/truncar SQL text y execution plans por defecto por posible PII/secretos, mostrando query_hash/query_id y agregados? Recomendación: sí.","blocking":false},
-    {"field":"query_history_window","question":"¿Qué ventana y límites por defecto usar para Query Store (por ejemplo 24 h y máximo 20 filas) y para resultados de deadlocks/waits? Deben ser configurables dentro de límites estrictos.","blocking":false},
-    {"field":"tool_consolidation","question":"¿Se debe consolidar get_query_statistics dentro de get_top_queries con filtros/source explícitos, o mantener ambos para separar ranking global de detalle de un query_id/hash? Recomendación: mantener separados por propósito.","blocking":false},
-    {"field":"connection_target","question":"¿El MCP se conectará a un servidor único configurado por env, o necesita seleccionar varias instancias? Recomendación para MVP: una sola instancia/configuración, sin multi-server.","blocking":false}
+    {"field":"validation_host","question":"Dependencia de validación final: usar una instancia SQL Server 2022 compatible, local o remota y solo de pruebas. No bloquea implementación ARM64; no contratar recursos ni instalar emulación.","blocking":false},
+    {"field":"permission_runtime_validation","question":"La aprobación conceptual del principal dedicado y el diseño de grants mínimos están registrados. Verificar grants efectivos en instancia SQL Server 2022 de pruebas antes del cierre.","blocking":false}
   ],
-  "decision_register": [],
+  "decision_register": [
+    {"id":"DC-001","subject_ref":"manifest.stack","status":"approved","evidence_reference":".specforge/approvals/sprint-001-stack.json","rationale":"El Product Owner autoriza el stack MCP v2, Node 24, TypeScript strict, Zod, mssql/Tedious, stdio y Docker Compose; los paquetes y versiones se verificarán antes de instalar."},
+    {"id":"DC-002","subject_ref":"environment.sqlserver_validation","status":"approved","evidence_reference":"docs/planning/sprints/sprint-001-implementation.md","rationale":"Un host x86-64 deja de ser prerequisite de implementación y pasa a dependencia de validación final; no se usarán emulación ni recursos pagos."},
+    {"id":"DC-003","subject_ref":"security.diagnostic_principal","status":"approved","evidence_reference":"docs/architecture/permissions.md","rationale":"Se aprueba conceptualmente identidad dedicada y mínimo privilegio; los grants concretos serán los mínimos documentados por consulta y se validarán en SQL Server 2022."},
+    {"id":"DC-004","subject_ref":"configuration.mcp","status":"approved","evidence_reference":"docs/planning/sprints/sprint-001-implementation.md","rationale":"Quedan aprobados instancia única, allowlist, opt-ins sensibles apagados, ventanas, límites, timeouts y pool indicados por el Product Owner."}
+  ],
   "success_criteria": [
     "All 20 candidate MCP tools are registered and have validated inputs, bounded structured outputs and documented permission/feature limitations.",
     "Build succeeds under Node.js 24 and strict TypeScript.",
-    "A client discovers the tools over stdio and successfully invokes get_server_info against the synthetic SQL Server 2022 demo.",
+    "A client discovers the tools over stdio; invoking get_server_info against SQL Server 2022 is a required final validation, pending access to a compatible test instance and not an implementation prerequisite.",
     "The demo principal is not sa/sysadmin/db_owner and cannot create, update or delete demo data; no arbitrary SQL interface exists.",
     "Query Store results are identified as persisted history; plan-cache/DMV counters include their cumulative/reset semantics and are never described as durable history.",
-    "Docker Compose setup includes synthetic data and Query Store enabled; its supported host architecture is stated accurately.",
+    "Docker Compose setup includes synthetic data and Query Store enabled; on this macOS ARM64 host, Docker/Compose configuration may be reviewed but real SQL container startup and connection remain pending supported architecture.",
     "README Spanish and English distinguish implemented capabilities from executed validations; no fabricated benchmarks or compatibility claims."
   ],
   "explicit_contradictions": []

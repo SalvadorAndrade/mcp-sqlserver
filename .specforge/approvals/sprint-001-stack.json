@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "approval-mcp-sql-sprint-001-stack",
+  "declared_by": {"actor": "Salvador Martínez Andrade", "role": "product_owner"},
+  "action": "manifest.stack.approve",
+  "scope": ["project:mcp-sql-mvp-001", "selection:stack"],
+  "destination": "project:mcp-sql-mvp-001",
+  "budget": {"currency": "USD", "amount": 0},
+  "source_reference": "docs/approvals/sprint-001-authorization.md",
+  "valid_from": "2026-12-01T06:39:08Z",
+  "authenticity": "not_verified",
+  "effective_permission": "not_verified"
+}

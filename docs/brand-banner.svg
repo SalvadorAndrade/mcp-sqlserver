@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">MCP SQL Server — Lightweight MVP</title>
+  <desc id="desc">A SQL Server observability console connected to a lightweight MCP service.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101827"/><stop offset="1" stop-color="#123b48"/></linearGradient>
+    <linearGradient id="cyan" x1="0" x2="1"><stop stop-color="#42e8d2"/><stop offset="1" stop-color="#69b9ff"/></linearGradient>
+  </defs>
+  <rect width="1200" height="320" rx="28" fill="url(#bg)"/>
+  <circle cx="1040" cy="-10" r="235" fill="#28d9bf" opacity=".08"/><circle cx="1120" cy="270" r="175" fill="#67b9ff" opacity=".09"/>
+  <g transform="translate(78 78)">
+    <ellipse cx="72" cy="18" rx="54" ry="18" fill="none" stroke="url(#cyan)" stroke-width="5"/>
+    <path d="M18 18v100c0 10 24 18 54 18s54-8 54-18V18M18 67c0 10 24 18 54 18s54-8 54-18" fill="none" stroke="url(#cyan)" stroke-width="5"/>
+    <circle cx="72" cy="116" r="6" fill="#42e8d2"/><path d="M72 135v23h67" fill="none" stroke="#42e8d2" stroke-width="4" stroke-linecap="round"/>
+    <rect x="139" y="145" width="27" height="27" rx="7" fill="#42e8d2"/>
+  </g>
+  <text x="280" y="128" fill="#f4f8fb" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="43" font-weight="700">MCP SQL Server</text>
+  <text x="280" y="174" fill="#b9cbd3" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="23">Lightweight observability · read-only diagnostics · stdio</text>
+  <rect x="280" y="211" width="160" height="33" rx="16" fill="#42e8d2" opacity=".13"/><text x="300" y="233" fill="#69f0dd" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="1.4">SPEC FORGE MVP</text>
+  <text x="1010" y="286" fill="#9db3bc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" text-anchor="end">SQL SERVER · MCP</text>
+</svg>

@@ -1,27 +1,30 @@
 # Operational and validation status
 
-As of 2026-11-30, this repository is at Sprint 000 Discovery & Architecture. Its GitHub remote is private and the working branch is `codex/sprint-000-discovery-architecture`. A documentation-only local commit and SpecForge checkpoint/handoff exist. No application source, Dockerfile, Compose file, package manifest, environment file, or release artifact has been created.
+As of 2026-12-01, Sprint 001 is implemented locally on `codex/sprint-001-mcp-implementation`. The repository remains private. No push, merge, tag or release was made. The supplied GitHub URL is not configured as a local Git remote, so no pull was appropriate. No SQL Server container or remote instance was started.
 
-## Environment
+## Environment and dependencies
 
-- Host: macOS ARM64; Docker Linux engine reports `aarch64`.
-- Node installed locally: 25.7.0; target is Node 24 LTS.
-- Docker Compose CLI is present (2.38.2-desktop.1).
-- Microsoft’s SQL Server Linux container is supported on x86-64, not ARM64/emulation. No supported SQL Server container connection check has been performed.
-- SpecForge Core CLI 0.1.0 is installed in an isolated Python 3.12 environment. The project catalog validation passed; Discovery currently returns `NEEDS_INPUT` for two blocking questions.
+- Node.js 24.22.3 was selected through `fnm` for application commands.
+- Runtime packages are pinned in `package.json` and the npm lockfile: MCP server SDK 2.4.0, Zod 4.6.7, and `mssql` 12.8.3 (Tedious driver). Dev packages and Node types are pinned too.
+- `npm ci --no-audit --no-fund` completed successfully. npm emitted an optional `fsevents` install-scripts notice; install exited successfully.
+- Docker Compose file validation passed using fictional values from `.env.example`; no image was pulled or container started.
+- Host and Docker engine architecture are macOS ARM64 / `aarch64`. The official SQL Server Linux container is an x86-64 validation target; no emulation was attempted.
 
 ## Validation ledger
 
-| Check | State |
-|---|---|
-| SpecForge bootstrap catalog schema validation | Passed |
-| SpecForge Discovery brief structure/contradictions | No schema errors or contradictions; status `NEEDS_INPUT` |
-| SpecForge canonical Project Manifest | Passed schema and semantic validation |
-| SpecForge checkpoint and handoff | Saved locally; source checkpoint and integrity verified |
-| SpecForge readiness G0 | Blocked by active discovery blockers; no readiness grant |
-| TypeScript compile | Not applicable; no implementation |
-| MCP startup/tool discovery/invocation | Not run |
-| SQL Server connection | Not run |
-| Diagnostic principal write denial | Not run |
+| Check | State | Evidence / limit |
+|---|---|---|
+| SpecForge Core CLI | Executed | Core v0.1.0 installed into `/tmp/specforge-core-venv` following its private source install instructions. Core checkout is read-only and outside this repo. |
+| Discovery and Manifest | Re-evaluation required | Owner's resolution is recorded; the current brief and manifest need final SpecForge validation/evaluation after implementation and acceptance records are complete. |
+| Strict TypeScript build | Passed | `fnm exec --using 24.22.3 npm run build`. |
+| MCP stdio startup | Passed | Official MCP client completed handshake; server startup message appeared on stderr. |
+| Tool registration/discovery | Passed | MCP `tools/list` returned exactly the 20 approved tools and input schemas. This does not verify their SQL statements against SQL Server. |
+| Docker Compose syntax | Passed | `docker compose --env-file .env.example config --quiet`; no image build or SQL engine execution. |
+| Real SQL Server connection | Pending | Requires SQL Server 2022-compatible test instance; no mock is used as connection evidence. |
+| `get_server_info` against SQL | Pending | Requires a real connection. |
+| Diagnostic principal permissions/write denial | Pending | Bootstrap implementation exists; it must run against a real SQL Server test database before claiming permission enforcement. |
+| Per-tool SQL execution | Not run | Tool discovery is not individual execution verification. |
 
-The absence of implementation and SQL connectivity is intentional under current Sprint 000 authorization. Do not describe a future check as passed until evidence is recorded.
+## Final SQL validation dependency
+
+The owner reclassified x86-64 as a final validation dependency. Implementation and MCP protocol checks are completed locally on macOS ARM64. Connect to an exclusively test SQL Server 2022 instance, verify effective least-privilege grants, run `get_server_info`, and confirm write denial before sprint closure or final tag/release. No paid machine, emulation, or complex operating-system change is in scope.

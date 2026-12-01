@@ -1,15 +1,17 @@
 {
   "schema_version": "1.0.0",
-  "profile_id": "mcp-sql-mvp-discovery",
+  "profile_id": "mcp-sql-mvp-implementation",
   "project_type": "cli",
   "maturity": "mvp",
   "risk_classification": "high",
-  "activity": "discovery",
+  "activity": "implementation",
   "minimum_python": "3.12",
-  "required_discovery_fields": ["project.objective", "requirements.functional", "requirements.non_functional", "scope.mvp", "constraints", "budget", "success_criteria"],
-  "require_stack": false,
+  "required_discovery_fields": ["requirements.non_functional", "scope.exclusions", "budget"],
+  "require_stack": true,
   "require_deployment": false,
   "require_starter": false,
   "require_context": true,
-  "require_evidence": false
+  "require_evidence": true,
+  "authorization_reference": ".specforge/approvals/sprint-001-implementation.json",
+  "required_acceptance_refs": ["AC-001", "AC-002", "AC-003", "AC-004", "AC-005", "AC-006", "AC-007"]
 }
