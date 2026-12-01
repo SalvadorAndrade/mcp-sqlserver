@@ -4,10 +4,10 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-057000525623` (schema 1.0).
-- Created (UTC): `2026-12-01T07:25:36Z`.
+- Checkpoint: `chk-e6c03cb5f0b7` (schema 1.0).
+- Created (UTC): `2026-12-01T07:28:09Z`.
 - Project: `mcp-sqlserver`; repository: `https://github.com/SalvadorAndrade/mcp-sqlserver.git`.
-- Branch: `codex/sprint-001-mcp-implementation`; context commit: `62e1cb55fa6e985eda10a946d9340d105ce4799a`.
+- Branch: `codex/sprint-001-mcp-implementation`; context commit: `3719bc4c0306209e3650c5c36ace92e7fef268ba`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.

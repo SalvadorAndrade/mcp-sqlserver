@@ -1,0 +1,78 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Sprint 001 implementation authorized by the Product Owner on 2026-12-01",
+    "Create local commits and SpecForge checkpoint/handoff; do not push, merge, publish, tag or create a final release"
+  ],
+  "blockers": [],
+  "completed": [
+    "Implemented the 20 approved SQL-backed MCP tools with validated schemas, fixed parameterized queries, limits, timeouts and structured limitations.",
+    "Added the SQL Server connection/pool, stdio lifecycle, demo initializer, Dockerfile, Compose file, synthetic database and dedicated diagnostic login setup.",
+    "Completed Spanish and English README, SQL Server 2022 permission matrix, portfolio SVG and SpecForge Discovery/readiness/acceptance records.",
+    "Clean npm ci, TypeScript strict build, official MCP stdio handshake/tool discovery (20 tools), and Docker Compose config validation passed locally.",
+    "SpecForge G0 evaluated READY; G1 and G2 evaluated NEEDS_REVIEW. G2 acceptance and digest-bound evidence checks pass; approval authenticity/effective permission remain unverified."
+  ],
+  "constraints": [
+    "Keep repository private. No push, merge, publication, tag or final release under this handoff.",
+    "Budget USD 0; no paid VM, emulation or complex OS modification.",
+    "Do not use sa as MCP runtime, grant broad roles or introduce arbitrary SQL/write operations.",
+    "Do not claim individual tool execution or SQL compatibility without real-engine evidence.",
+    "SpecForge Core v0.1.0 remains unchanged."
+  ],
+  "created_at": "2026-12-01T07:28:17Z",
+  "evidence": [
+    {
+      "reference": ".specforge/readiness-profile.json",
+      "summary": "Final G0-G2 evaluation is recorded in the handoff after checkpoint persistence; no authorization grant is asserted."
+    },
+    {
+      "reference": ".specforge/readiness-evidence.json",
+      "summary": "Digest-bound references used by G2; acceptance/evidence checks pass but no SQL execution is asserted."
+    },
+    {
+      "reference": "docs/operations/validation-status.md",
+      "summary": "Current validation ledger distinguishes completed local checks from pending SQL integration and permissions."
+    },
+    {
+      "reference": "tests/mcp-discovery.test.ts",
+      "summary": "MCP stdio smoke test verified discovery of exactly 20 tools; it did not connect to SQL Server."
+    },
+    {
+      "reference": "docs/architecture/permissions.md",
+      "summary": "Least-privilege matrix documents SQL Server 2022 grants and instance-wide exposure risks."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "codex/sprint-001-mcp-implementation",
+    "context_commit": "3719bc4c0306209e3650c5c36ace92e7fef268ba"
+  },
+  "handoff_id": "hof-9c2d11366796",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "4613941f45b603937b838051814ad00b66fc94998a38021d2febc3794c905d31"
+  },
+  "next_action": "Present the local branch for review; complete real SQL Server validation when a compatible test instance is available. Do not merge or publish without separate authorization.",
+  "pending": [
+    "Run real SQL Server 2022 connection, effective-grant review, get_server_info, and denied INSERT against an exclusively test instance; until then Sprint 001 is pending SQL validation.",
+    "Review the local implementation and obtain separate explicit authorization before merge or publication."
+  ],
+  "project": {
+    "id": "mcp-sqlserver",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-sqlserver.git"
+  },
+  "recipient": {
+    "logical_id": "Architect and Product Owner",
+    "role": "reviewer"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "Codex",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-e6c03cb5f0b7",
+    "sha256": "fa80d49921f7f2beef6c2ef2e122d88887d7fc1319565108a25fdfa9a892178d"
+  },
+  "task": "Review Sprint 001 MCP SQL Server implementation and continue only with the explicitly recorded pending final validation and separate merge authorization."
+}
