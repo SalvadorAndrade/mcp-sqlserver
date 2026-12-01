@@ -1,0 +1,67 @@
+[
+  {
+    "path": ".specforge/discovery/brief.json",
+    "sha256": "c1e6a10d9809cc38225f666466b6451510c0f0f6474c2fda5c49edd0be5242c3",
+    "purpose": "Resolved Discovery and approved scope"
+  },
+  {
+    "path": ".specforge/project-manifest.json",
+    "sha256": "075e639fb6a63afeb7b72f8160381529817392fb72aa86aa40f79542d7f22062",
+    "purpose": "Validated project and stack manifest"
+  },
+  {
+    "path": ".specforge/readiness-profile.json",
+    "sha256": "68cbe12e96f436010ef856fd82fd745548fef98fd30cf54f16e6c97cff78f992",
+    "purpose": "G0-G2 implementation controls and acceptance requirements"
+  },
+  {
+    "path": ".specforge/acceptance-catalog.json",
+    "sha256": "f63f105bad720c9157b70d80fa9616995e66eeeb78a4c5b03016094641779a97",
+    "purpose": "Acceptance criterion IDs and digest-bound evidence"
+  },
+  {
+    "path": "docs/planning/acceptance.md",
+    "sha256": "e1b10b3a83737ef51a6c8e52571c0e8af0cc2137fa13d65744160cef71992d0a",
+    "purpose": "Sprint 001 acceptance criteria and actual status"
+  },
+  {
+    "path": "docs/architecture/permissions.md",
+    "sha256": "81859807a435dcfb6947249a7ad505e7ba731299e55e36c165d43028c04b6411",
+    "purpose": "SQL Server permission scope and limitations"
+  },
+  {
+    "path": "src/tools.ts",
+    "sha256": "474f36f5a057c0068f4a77b65fdcdf890f907fee18ac4894458b468e70b00045",
+    "purpose": "Implemented fixed-query handlers for the 20 approved tools"
+  },
+  {
+    "path": "src/demo/init.ts",
+    "sha256": "3e2eee0f60d77dd687a0858c854e05a171b34a6f90151ffe442585e168a1dd97",
+    "purpose": "Demo initializer and basic write-denial validation procedure"
+  },
+  {
+    "path": "tests/mcp-discovery.test.ts",
+    "sha256": "5b7176ec75be42a0265c263a4c6b10c58c385518f16f2ae72a773b203ccf27e2",
+    "purpose": "Executed MCP stdio registration/discovery smoke test"
+  },
+  {
+    "path": "Dockerfile",
+    "sha256": "a18a5f51d7a3576d82a9fad49af82707fd8b7149df83acd65b31833c4a1604c1",
+    "purpose": "MCP Node.js 24 container definition"
+  },
+  {
+    "path": "compose.yaml",
+    "sha256": "ad369fa178082e50484956b2452529a3f1d0441d6be2d54b3678e0784ce079d3",
+    "purpose": "SQL Server 2022 demo orchestration and dependency ordering"
+  },
+  {
+    "path": "README.md",
+    "sha256": "0437659b5f7286798c6e4c70a94e5ae81e4245c9f3cde5857ab09763069515d5",
+    "purpose": "Spanish installation, security, usage and validation documentation"
+  },
+  {
+    "path": "README.en.md",
+    "sha256": "dad61c1170afe09f4b78edbb86c4e7393a1167a306ade9a50662e1d4d94d117a",
+    "purpose": "English installation, security, usage and validation documentation"
+  }
+]
