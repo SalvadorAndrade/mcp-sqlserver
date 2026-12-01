@@ -1,0 +1,59 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${SQL_SA_PASSWORD:?Copy .env.example to .env and set SQL_SA_PASSWORD}
+    ports:
+      - "127.0.0.1:1433:1433"
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$${MSSQL_SA_PASSWORD}\" -C -Q \"SELECT 1\" >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+
+  db-init:
+    build: .
+    command: ["node", "dist/src/demo/init.js"]
+    environment:
+      SQL_HOST: sqlserver
+      SQL_PORT: 1433
+      SQL_SA_PASSWORD: ${SQL_SA_PASSWORD:?Copy .env.example to .env and set SQL_SA_PASSWORD}
+      SQL_USER: ${SQL_USER:-mcp_diagnostics}
+      SQL_PASSWORD: ${SQL_PASSWORD:?Copy .env.example to .env and set SQL_PASSWORD}
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    restart: "no"
+
+  mcp:
+    build: .
+    environment:
+      SQL_HOST: sqlserver
+      SQL_PORT: 1433
+      SQL_USER: ${SQL_USER:-mcp_diagnostics}
+      SQL_PASSWORD: ${SQL_PASSWORD:?Copy .env.example to .env and set SQL_PASSWORD}
+      SQL_DATABASE_ALLOWLIST: ${SQL_DATABASE_ALLOWLIST:-PortfolioDemo}
+      SQL_ENCRYPT: ${SQL_ENCRYPT:-false}
+      SQL_TRUST_SERVER_CERTIFICATE: ${SQL_TRUST_SERVER_CERTIFICATE:-true}
+      SQL_CONNECTION_TIMEOUT_MS: ${SQL_CONNECTION_TIMEOUT_MS:-10000}
+      SQL_QUERY_TIMEOUT_MS: ${SQL_QUERY_TIMEOUT_MS:-30000}
+      SQL_POOL_MAX: ${SQL_POOL_MAX:-5}
+      ALLOW_SQL_TEXT: ${ALLOW_SQL_TEXT:-false}
+      ALLOW_EXECUTION_PLANS: ${ALLOW_EXECUTION_PLANS:-false}
+      DEFAULT_RESULT_LIMIT: ${DEFAULT_RESULT_LIMIT:-20}
+      MAX_RESULT_LIMIT: ${MAX_RESULT_LIMIT:-100}
+      DEFAULT_HISTORY_HOURS: ${DEFAULT_HISTORY_HOURS:-24}
+      MAX_HISTORY_DAYS: ${MAX_HISTORY_DAYS:-30}
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    stdin_open: true
+    restart: "no"
+
+volumes:
+  sqlserver-data:
