@@ -1,0 +1,132 @@
+{
+  "acceptance_refs": [
+    "AC-001",
+    "AC-002",
+    "AC-003",
+    "AC-004",
+    "AC-005",
+    "AC-006",
+    "AC-007"
+  ],
+  "authorized_scope": [
+    "Inicialización SpecForge Core v0.1.0",
+    "Sprint 000 Discovery & Architecture",
+    "Investigación puntual y validación de documentación"
+  ],
+  "blockers": [
+    {
+      "id": "B-001",
+      "owner": "product_owner",
+      "recovery": "Proporcionar o identificar un entorno x86-64 soportado antes de validar la conexión SQL.",
+      "summary": "No se identificó host/VM x86-64 sin costo con Docker para validar SQL Server 2022 soportado."
+    },
+    {
+      "id": "B-002",
+      "owner": "product_owner",
+      "recovery": "Revisar y aceptar los permisos least-privilege por herramienta antes de Sprint 001.",
+      "summary": "La matriz de permisos SQL Server 2022 requiere revisión y aprobación."
+    }
+  ],
+  "changes": [],
+  "checkpoint_id": "chk-e7b79b381750",
+  "constraints": [
+    "No iniciar implementación sin nueva autorización.",
+    "No publicar ni hacer merge a main.",
+    "Mantener privado el repositorio.",
+    "Presupuesto adicional USD 0.",
+    "No modificar SpecForge ni reutilizar código empresarial de otros proyectos."
+  ],
+  "created_at": "2026-12-01T04:37:43Z",
+  "decision_refs": [],
+  "evidence": [
+    {
+      "kind": "command",
+      "path": ".specforge/discovery/brief.json",
+      "result": "passed",
+      "summary": "Discovery no tiene errores estructurales ni contradicciones; status NEEDS_INPUT por dos bloqueos."
+    },
+    {
+      "kind": "command",
+      "path": ".specforge/project-manifest.json",
+      "result": "passed",
+      "summary": "Project Manifest validado con esquema canónico SpecForge Core 0.1.0."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/validation-status.md",
+      "result": "informational",
+      "summary": "Checkpoint/handoff guardados; G0 permanece sin readiness por bloqueos activos."
+    }
+  ],
+  "git": {
+    "branch": "codex/sprint-000-discovery-architecture",
+    "context_commit": "225fa4eeb244d36e8984e6ce936c6e9dfafb2ee6",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Entregar checkpoint/handoff y esperar decisiones y autorización antes de Sprint 001.",
+  "non_persisted_information": [],
+  "objective": "Cerrar Discovery & Architecture del MVP MCP SQL Server y entregar handoff sin iniciar implementación.",
+  "pending": [
+    {
+      "owner": "product_owner",
+      "phase": "antes de Sprint 001",
+      "summary": "Resolver los dos bloqueos y las decisiones no bloqueantes registradas en el brief."
+    },
+    {
+      "owner": "product_owner",
+      "phase": "siguiente sprint",
+      "summary": "Autorizar expresamente el inicio de Sprint 001."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-sqlserver.git"
+  },
+  "references": [
+    {
+      "path": "docs/planning/sprints/sprint-000-discovery.md",
+      "purpose": "Decisiones y arquitectura de Discovery",
+      "sha256": "f5505f9e5b447c8a320914ea406bb509737946afba78542e47c37093ff7bbf7f"
+    },
+    {
+      "path": "docs/planning/sprints/handoff-sprint-000.md",
+      "purpose": "Handoff narrativo y límites de autorización",
+      "sha256": "f5ba8de26d15e4235aba3e302ca88a8a7e38515406ddcec93fcc45fe23eb2322"
+    },
+    {
+      "path": "docs/planning/acceptance.md",
+      "purpose": "Criterios de aceptación futuros y estado",
+      "sha256": "361c2b569d70dd82fef041def63969f28b128cbbae8a00fad12a312de60a8ed8"
+    },
+    {
+      "path": "docs/operations/validation-status.md",
+      "purpose": "Evidencia y estado de validación",
+      "sha256": "f658a532b339fb1184d6f6d3ae0b5eb2ac34c674e7ec6331672a89ddf2608c84"
+    },
+    {
+      "path": ".specforge/discovery/brief.json",
+      "purpose": "Brief canónico de Discovery",
+      "sha256": "c74bc5e01054810d52e89bcf9baa13c606e351fb04a6d95314a7d62b3666eae5"
+    },
+    {
+      "path": ".specforge/project-manifest.json",
+      "purpose": "Manifest canónico SpecForge",
+      "sha256": "c62298315442c99ef4170ad9439b78162bfb53457abbf71b526ba5fc5863ed80"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "product_owner",
+    "session_id": "codex-sprint-000-2026-11-30"
+  },
+  "sprint": {
+    "id": "S000",
+    "task_id": null
+  }
+}

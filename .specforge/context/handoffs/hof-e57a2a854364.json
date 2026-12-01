@@ -1,0 +1,75 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Sprint 000 Discovery & Architecture",
+    "Inicialización SpecForge Core v0.1.0"
+  ],
+  "blockers": [
+    "No hay host/VM x86-64 soportado identificado para ejecutar SQL Server 2022 en contenedor; el Mac ARM64 no es compatible oficialmente.",
+    "Los permisos del usuario dedicado deben aprobarse y verificarse antes de implementación."
+  ],
+  "completed": [
+    "Brief de Discovery validado por SpecForge: NEEDS_INPUT, sin errores estructurales ni contradicciones.",
+    "Stack y arquitectura documentados con alternativas investigadas puntualmente.",
+    "Catálogo de 20 herramientas, seguridad, fuentes, Docker y criterios de aceptación documentados.",
+    "Project Manifest validado con esquema canónico SpecForge Core v0.1.0.",
+    "Checkpoint y handoff guardados y versionados en la rama local de trabajo."
+  ],
+  "constraints": [
+    "No iniciar Sprint 001 ni crear código de aplicación con la autorización vigente.",
+    "No publicar ni hacer merge a main; no hacer push.",
+    "Mantener privado el repositorio.",
+    "Presupuesto adicional USD 0.",
+    "No modificar SpecForge ni reutilizar código empresarial de otro proyecto."
+  ],
+  "created_at": "2026-12-01T04:38:05Z",
+  "evidence": [
+    {
+      "reference": ".specforge/discovery/brief.json",
+      "summary": "Brief de Discovery y preguntas abiertas."
+    },
+    {
+      "reference": "docs/planning/sprints/sprint-000-discovery.md",
+      "summary": "Arquitectura propuesta y decisiones abiertas."
+    },
+    {
+      "reference": "docs/planning/acceptance.md y docs/operations/validation-status.md",
+      "summary": "Acceptance y ledger de validación; checks de implementación aún no ejecutados."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "codex/sprint-000-discovery-architecture",
+    "context_commit": "225fa4eeb244d36e8984e6ce936c6e9dfafb2ee6"
+  },
+  "handoff_id": "hof-e57a2a854364",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "92817e5bb431d09013d690d63023e03b78bc511aa2fa8dd8c6a6aff90da2a005"
+  },
+  "next_action": "Presentar este checkpoint y handoff al product owner; esperar decisiones y autorización para Sprint 001.",
+  "pending": [
+    "Identificar host/VM x86-64 con Docker y Compose sin costo para SQL Server 2022 soportado.",
+    "Revisar y aceptar la matriz de permisos mínimos SQL Server 2022 por herramienta.",
+    "Fijar allowlist, exposición de SQL text/planes, ventanas y límites, separación de ranking/detalle e instancia única.",
+    "Esperar autorización explícita antes de implementación."
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-sqlserver.git"
+  },
+  "recipient": {
+    "logical_id": "siguiente agente / ChatGPT",
+    "role": "implementer"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "Salvador Martínez Andrade",
+    "role": "product_owner"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-e7b79b381750",
+    "sha256": "9cedef4942365005e5721a068c4cb40a3bf548dd21c79b8851d51423edbeb556"
+  },
+  "task": "Handoff de Sprint 000 del MVP MCP SQL Server; continuar solamente después de resolver decisiones pendientes y recibir autorización explícita para Sprint 001."
+}
