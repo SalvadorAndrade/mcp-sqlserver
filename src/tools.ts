@@ -141,7 +141,7 @@ export function registerTools(server: McpServer, config: AppConfig): void {
         JOIN ${db}.sys.query_store_runtime_stats AS rs ON rs.plan_id = p.plan_id
         JOIN ${db}.sys.query_store_runtime_stats_interval AS rsi ON rsi.runtime_stats_interval_id = rs.runtime_stats_interval_id
         LEFT JOIN ${db}.sys.query_store_query_text AS qt ON qt.query_text_id = q.query_text_id
-        WHERE rsi.start_time >= @fromTime AND rsi.end_time <= @toTime
+        WHERE rsi.start_time >= @fromTime AND rsi.start_time <= @toTime
         GROUP BY q.query_id, q.query_hash ${config.allowSqlText ? ', qt.query_sql_text' : ''}
         ORDER BY ${order}
       `, { limit: { type: sql.Int, value: max }, fromTime: { type: sql.DateTime2, value: window.from }, toTime: { type: sql.DateTime2, value: window.to } });
@@ -163,7 +163,7 @@ export function registerTools(server: McpServer, config: AppConfig): void {
       `, { limit: { type: sql.Int, value: max }, databaseName: { type: sql.NVarChar(128), value: input.databaseName } });
     }
     const data = rows;
-    const limitations = input.source === 'plan_cache' ? [{ code: 'VOLATILE_CUMULATIVE_SOURCE', message: 'Plan-cache statistics are cumulative since cache/reset and are not persisted history.' }] : [];
+    const limitations = input.source === 'plan_cache' ? [{ code: 'VOLATILE_CUMULATIVE_SOURCE', message: 'Plan-cache statistics are cumulative since cache/reset and are not persisted history.' }] : [{ code: 'QUERY_STORE_INTERVAL_BOUNDARIES', message: 'Query Store stores interval aggregates; the requested window is approximated by including intervals whose start time falls inside it.' }];
     if (input.source === 'plan_cache') limitations.push({ code: 'QUERY_STORE_WINDOW_NOT_APPLIED', message: 'The requested history window does not apply to cumulative plan-cache counters.' });
     if (!config.allowSqlText) limitations.push({ code: 'SQL_TEXT_DISABLED', message: 'SQL text is hidden; enable ALLOW_SQL_TEXT explicitly to expose bounded text.' });
     return success(data, input.source, { database: input.databaseName, ...(input.source === 'query_store' ? { window: { from: window.from.toISOString(), to: window.to.toISOString(), hours: window.hours } } : {}), units: { total_cpu_us: 'microseconds', total_duration_us: 'microseconds', total_logical_reads: '8-KiB pages' }, rowCount: data.length, truncated: data.length === max }, limitations);
@@ -188,7 +188,7 @@ export function registerTools(server: McpServer, config: AppConfig): void {
         LEFT JOIN ${db}.sys.query_store_runtime_stats rs ON rs.plan_id = p.plan_id
         LEFT JOIN ${db}.sys.query_store_runtime_stats_interval rsi ON rsi.runtime_stats_interval_id = rs.runtime_stats_interval_id
         LEFT JOIN ${db}.sys.query_store_query_text qt ON qt.query_text_id = q.query_text_id
-        WHERE q.query_id = @queryId AND rsi.start_time >= @fromTime AND rsi.end_time <= @toTime
+        WHERE q.query_id = @queryId AND rsi.start_time >= @fromTime AND rsi.start_time <= @toTime
         GROUP BY q.query_id, q.query_hash ${config.allowSqlText ? ', qt.query_sql_text' : ''}
       `, { queryId: { type: sql.BigInt, value: input.queryId }, fromTime: { type: sql.DateTime2, value: window.from }, toTime: { type: sql.DateTime2, value: window.to } });
       if (!config.allowSqlText) return success(rows, input.source, { database: input.databaseName, window: { from: window.from.toISOString(), to: window.to.toISOString(), hours: window.hours }, rowCount: rows.length }, [{ code: 'SQL_TEXT_DISABLED', message: 'SQL text is hidden by default.' }]);
@@ -239,11 +239,11 @@ export function registerTools(server: McpServer, config: AppConfig): void {
       JOIN ${db}.sys.query_store_runtime_stats rs ON rs.plan_id=p.plan_id
       JOIN ${db}.sys.query_store_runtime_stats_interval rsi ON rsi.runtime_stats_interval_id=rs.runtime_stats_interval_id
       LEFT JOIN ${db}.sys.query_store_query_text qt ON qt.query_text_id=q.query_text_id
-      WHERE q.query_id=@queryId AND rsi.start_time >= @fromTime AND rsi.end_time <= @toTime
+      WHERE q.query_id=@queryId AND rsi.start_time >= @fromTime AND rsi.start_time <= @toTime
       GROUP BY q.query_id,q.query_hash,rsi.start_time,rsi.end_time ${config.allowSqlText ? ',qt.query_sql_text' : ''}
       ORDER BY rsi.start_time DESC
     `, { limit: { type: sql.Int, value: limit(config, input.limit) }, queryId: { type: sql.BigInt, value: input.queryId }, fromTime: { type: sql.DateTime2, value: window.from }, toTime: { type: sql.DateTime2, value: window.to } });
-    return success(rows, 'query_store', { database: input.databaseName, window: { from: window.from.toISOString(), to: window.to.toISOString(), hours: window.hours }, rowCount: rows.length, truncated: rows.length === limit(config, input.limit) }, config.allowSqlText ? [] : [{ code: 'SQL_TEXT_DISABLED', message: 'SQL text is hidden by default.' }]);
+    return success(rows, 'query_store', { database: input.databaseName, window: { from: window.from.toISOString(), to: window.to.toISOString(), hours: window.hours }, rowCount: rows.length, truncated: rows.length === limit(config, input.limit) }, [{ code: 'QUERY_STORE_INTERVAL_BOUNDARIES', message: 'Query Store aggregates metrics by configured interval; results are interval-aligned, not exact to the requested timestamps.' }, ...(!config.allowSqlText ? [{ code: 'SQL_TEXT_DISABLED', message: 'SQL text is hidden by default.' }] : [])]);
   }, (input) => input.databaseName);
 
   const compare = z.object({ databaseName: databaseSchema, queryId: z.number().int().positive(), windowHours: z.number().int().min(2).max(720).optional() });
@@ -262,10 +262,10 @@ export function registerTools(server: McpServer, config: AppConfig): void {
       JOIN ${db}.sys.query_store_plan p ON p.query_id=q.query_id
       JOIN ${db}.sys.query_store_runtime_stats rs ON rs.plan_id=p.plan_id
       JOIN ${db}.sys.query_store_runtime_stats_interval rsi ON rsi.runtime_stats_interval_id=rs.runtime_stats_interval_id
-      WHERE q.query_id=@queryId AND rsi.start_time >= @fromTime AND rsi.end_time <= @toTime
+      WHERE q.query_id=@queryId AND rsi.start_time >= @fromTime AND rsi.start_time <= @toTime
       GROUP BY CASE WHEN rsi.start_time < @midpoint THEN 'baseline' ELSE 'recent' END
     `, { queryId: { type: sql.BigInt, value: input.queryId }, midpoint: { type: sql.DateTime2, value: midpoint }, fromTime: { type: sql.DateTime2, value: window.from }, toTime: { type: sql.DateTime2, value: window.to } });
-    return success(rows, 'query_store', { database: input.databaseName, window: { from: window.from.toISOString(), to: window.to.toISOString(), hours: window.hours }, rowCount: rows.length, units: { weighted_avg_duration_us: 'microseconds', weighted_avg_cpu_us: 'microseconds', weighted_avg_logical_reads: '8-KiB pages' } }, rows.length < 2 ? [{ code: 'INSUFFICIENT_PERIOD_DATA', message: 'Both periods need Query Store intervals before comparison is meaningful.' }] : []);
+    return success(rows, 'query_store', { database: input.databaseName, window: { from: window.from.toISOString(), to: window.to.toISOString(), hours: window.hours }, rowCount: rows.length, units: { weighted_avg_duration_us: 'microseconds', weighted_avg_cpu_us: 'microseconds', weighted_avg_logical_reads: '8-KiB pages' } }, [{ code: 'QUERY_STORE_INTERVAL_BOUNDARIES', message: 'Query Store aggregates metrics by configured interval; results are interval-aligned, not exact to the requested timestamps.' }, ...(rows.length < 2 ? [{ code: 'INSUFFICIENT_PERIOD_DATA', message: 'Both periods need Query Store intervals before comparison is meaningful.' }] : [])]);
   }, (input) => input.databaseName);
 
   const regressions = z.object({ databaseName: databaseSchema, windowHours: z.number().int().min(2).max(720).optional(), limit: limitSchema });
@@ -284,7 +284,7 @@ export function registerTools(server: McpServer, config: AppConfig): void {
         JOIN ${db}.sys.query_store_plan p ON p.query_id=q.query_id
         JOIN ${db}.sys.query_store_runtime_stats rs ON rs.plan_id=p.plan_id
         JOIN ${db}.sys.query_store_runtime_stats_interval rsi ON rsi.runtime_stats_interval_id=rs.runtime_stats_interval_id
-        WHERE rsi.start_time >= @fromTime AND rsi.end_time <= @toTime
+        WHERE rsi.start_time >= @fromTime AND rsi.start_time <= @toTime
         GROUP BY q.query_id,q.query_hash,CASE WHEN rsi.start_time < @midpoint THEN 0 ELSE 1 END
       ), paired AS (
         SELECT query_id,query_hash,
@@ -302,7 +302,7 @@ export function registerTools(server: McpServer, config: AppConfig): void {
         AND baseline_avg_duration_us > 0 AND recent_avg_duration_us >= baseline_avg_duration_us * 1.5
       ORDER BY duration_ratio DESC
     `, { limit: { type: sql.Int, value: limit(config, input.limit) }, midpoint: { type: sql.DateTime2, value: midpoint }, fromTime: { type: sql.DateTime2, value: window.from }, toTime: { type: sql.DateTime2, value: window.to } });
-    return success(rows, 'query_store', { database: input.databaseName, window: { from: window.from.toISOString(), to: window.to.toISOString(), hours: window.hours }, rowCount: rows.length }, [{ code: 'REVIEW_CANDIDATES_ONLY', message: 'Candidates require human review; small sample windows, workload changes, plan mix, and Query Store capture gaps can create false positives.' }]);
+    return success(rows, 'query_store', { database: input.databaseName, window: { from: window.from.toISOString(), to: window.to.toISOString(), hours: window.hours }, rowCount: rows.length }, [{ code: 'QUERY_STORE_INTERVAL_BOUNDARIES', message: 'Query Store aggregates metrics by configured interval; comparisons are interval-aligned, not exact to the requested timestamps.' }, { code: 'REVIEW_CANDIDATES_ONLY', message: 'Candidates require human review; small sample windows, workload changes, plan mix, and Query Store capture gaps can create false positives.' }]);
   }, (input) => input.databaseName);
 
   register(server, 'get_missing_indexes', 'Return bounded missing-index DMV candidates for an allowlisted database; no DDL is emitted.', databaseInput.extend({ limit: limitSchema }), 'missing_index_dmvs', 'VIEW SERVER PERFORMANCE STATE', async (input) => {
@@ -322,7 +322,7 @@ export function registerTools(server: McpServer, config: AppConfig): void {
     return success(rows, 'missing_index_dmvs', { database: input.databaseName, rowCount: rows.length }, [{ code: 'REVIEW_CANDIDATES_ONLY', message: 'Missing-index DMVs are volatile and workload-dependent; validate benefit, write cost, and overlap before any index change.' }]);
   }, (input) => input.databaseName);
 
-  register(server, 'get_unused_indexes', 'Identify indexes with zero recorded user reads since the latest engine start as review candidates.', databaseInput.extend({ limit: limitSchema }), 'sys.dm_db_index_usage_stats', 'VIEW SERVER PERFORMANCE STATE', async (input) => {
+  register(server, 'get_unused_indexes', 'Identify indexes with zero recorded user reads since the latest engine start as review candidates.', databaseInput.extend({ limit: limitSchema }), 'sys.dm_db_index_usage_stats', 'VIEW SERVER PERFORMANCE STATE + VIEW DEFINITION (database)', async (input) => {
     const db = dbRef(input.databaseName, config);
     const rows = await query(config, `
       SELECT TOP (@limit) s.name AS schema_name,t.name AS table_name,i.name AS index_name,i.index_id,
