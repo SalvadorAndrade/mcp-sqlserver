@@ -4,10 +4,10 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-43b6413d8957` (schema 1.0).
-- Created (UTC): `2026-12-01T07:23:17Z`.
+- Checkpoint: `chk-057000525623` (schema 1.0).
+- Created (UTC): `2026-12-01T07:25:36Z`.
 - Project: `mcp-sqlserver`; repository: `https://github.com/SalvadorAndrade/mcp-sqlserver.git`.
-- Branch: `codex/sprint-001-mcp-implementation`; context commit: `3ae04e532d7f9c52d8105d6ce5eedd721c702f51`.
+- Branch: `codex/sprint-001-mcp-implementation`; context commit: `62e1cb55fa6e985eda10a946d9340d105ce4799a`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
@@ -28,12 +28,12 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Evidence
 
-- [passed/command] Node.js 24.22.3 clean npm ci completed; TypeScript strict build passed. (`docs/operations/validation-status.md`)
-- [passed/test] Official MCP client completed stdio handshake and discovered exactly 20 tools with input schemas. (`tests/mcp-discovery.test.ts`)
-- [passed/command] Docker Compose configuration parsed with fictional .env.example values; no image was built and no SQL container was started. (`compose.yaml`)
-- [informational/artifact] Permissions documented from SQL Server 2022 official references; effective grants remain unverified on an engine. (`docs/architecture/permissions.md`)
-- [pending/test] Real SQL Server connection, get_server_info, and dedicated-user write denial require a compatible SQL Server 2022 test instance. (`docs/operations/validation-status.md`)
-- [informational/decision] Product Owner authorization is recorded; SpecForge approval-record authenticity/effective permission remain not verified by the CLI. (`docs/approvals/sprint-001-authorization.md`)
+- [passed/command] Under Node.js 24.22.3, npm ci, strict TypeScript build and MCP stdio smoke test completed successfully. (`docs/operations/validation-status.md`)
+- [passed/test] Official MCP client over stdio discovered exactly the 20 approved tools and input schemas. (`tests/mcp-discovery.test.ts`)
+- [passed/command] Docker Compose syntax validated with .env.example; no images or containers were built or started. (`compose.yaml`)
+- [passed/command] G2 digest-bound evidence references and acceptance criteria resolved as READY. (`.specforge/readiness-evidence.json`)
+- [informational/artifact] SpecForge G0 is READY; G1 and G2 are NEEDS_REVIEW because the approval declarations’ authenticity/effective permission are not verified. No readiness grant is asserted. (`.specforge/readiness-profile.json`)
+- [pending/test] Real SQL Server connection, get_server_info, effective grants and write-denial validation remain pending on a compatible test instance. (`docs/operations/validation-status.md`)
 
 ## Changes and unpersisted information
 
@@ -47,9 +47,8 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 ## Blockers and pending work
 
 - No active implementation blockers recorded.
-- Evaluate G0-G2 using the committed digest-bound evidence references and retain exact statuses; readiness does not grant authorization. (owner: implementer; phase: checkpoint closure)
-- Validate SQL connectivity, get_server_info and denied INSERT against a compatible real SQL Server 2022 test instance. (owner: product_owner; phase: final Sprint 001 validation)
-- Review the implementation and branch before any merge or publication. (owner: architect/product_owner; phase: before merge or publication)
+- Connect to a compatible SQL Server 2022 test instance, verify effective least-privilege grants, invoke get_server_info and confirm denied INSERT. (owner: product_owner; phase: final Sprint 001 validation)
+- Review the implementation and local branch; obtain separate explicit authorization before merge or publication. (owner: architect/product_owner; phase: before merge or publication)
 
 ## Constraints
 
@@ -61,7 +60,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Next action
 
-Evaluate SpecForge G0-G2 on this committed state with .specforge/readiness-evidence.json, record exact results, create the final handoff, and stop for review before merge or publication.
+Run the final SpecForge G0-G2 evaluation after checkpoint persistence, report exact states, and stop for review before merge or publication.
 
 ## Integrity and recovery
 

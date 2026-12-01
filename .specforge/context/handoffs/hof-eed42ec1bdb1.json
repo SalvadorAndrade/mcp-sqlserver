@@ -1,0 +1,78 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Sprint 001 implementation authorized by the Product Owner on 2026-12-01",
+    "Create local commits and SpecForge checkpoint/handoff; do not push, merge, publish, tag or create a final release"
+  ],
+  "blockers": [],
+  "completed": [
+    "Implemented the 20 approved SQL-backed MCP tools with validated schemas, fixed parameterized queries, limits, timeouts and structured limitations.",
+    "Added the SQL Server connection/pool, stdio lifecycle, demo initializer, Dockerfile, Compose file, synthetic database and dedicated diagnostic login setup.",
+    "Completed Spanish and English README, SQL Server 2022 permission matrix, portfolio SVG and SpecForge Discovery/readiness/acceptance records.",
+    "Clean npm ci, TypeScript strict build, official MCP stdio handshake/tool discovery (20 tools), and Docker Compose config validation passed locally.",
+    "SpecForge G0 evaluated READY; G1 and G2 evaluated NEEDS_REVIEW. G2 acceptance and digest-bound evidence checks pass; approval authenticity/effective permission remain unverified."
+  ],
+  "constraints": [
+    "Keep repository private. No push, merge, publication, tag or final release under this handoff.",
+    "Budget USD 0; no paid VM, emulation or complex OS modification.",
+    "Do not use sa as MCP runtime, grant broad roles or introduce arbitrary SQL/write operations.",
+    "Do not claim individual tool execution or SQL compatibility without real-engine evidence.",
+    "SpecForge Core v0.1.0 remains unchanged."
+  ],
+  "created_at": "2026-12-01T07:25:52Z",
+  "evidence": [
+    {
+      "reference": ".specforge/readiness-profile.json",
+      "summary": "Current readiness evaluation: G0 READY, G1 NEEDS_REVIEW, G2 NEEDS_REVIEW; readiness_granted/authorization_granted are false."
+    },
+    {
+      "reference": ".specforge/readiness-evidence.json",
+      "summary": "Digest-bound references used by G2; acceptance/evidence checks pass but no SQL execution is asserted."
+    },
+    {
+      "reference": "docs/operations/validation-status.md",
+      "summary": "Current validation ledger distinguishes completed local checks from pending SQL integration and permissions."
+    },
+    {
+      "reference": "tests/mcp-discovery.test.ts",
+      "summary": "MCP stdio smoke test verified discovery of exactly 20 tools; it did not connect to SQL Server."
+    },
+    {
+      "reference": "docs/architecture/permissions.md",
+      "summary": "Least-privilege matrix documents SQL Server 2022 grants and instance-wide exposure risks."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "codex/sprint-001-mcp-implementation",
+    "context_commit": "62e1cb55fa6e985eda10a946d9340d105ce4799a"
+  },
+  "handoff_id": "hof-eed42ec1bdb1",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "9ec0cf1b05d252b1ae02beca81ad2cffd0e2cdc7d2af073ccb8caec699e6c789"
+  },
+  "next_action": "Re-run G0-G2 after persisting this final checkpoint/handoff, present the branch for review, and wait for compatible SQL Server validation before sprint closure. Do not merge or publish without separate authorization.",
+  "pending": [
+    "Run real SQL Server 2022 connection, effective-grant review, get_server_info, and denied INSERT against an exclusively test instance; until then Sprint 001 is pending SQL validation.",
+    "Review the local implementation and obtain separate explicit authorization before merge or publication."
+  ],
+  "project": {
+    "id": "mcp-sqlserver",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-sqlserver.git"
+  },
+  "recipient": {
+    "logical_id": "Architect and Product Owner",
+    "role": "reviewer"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "Codex",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-057000525623",
+    "sha256": "d968960679273834dab74ae25d1d57971e49d0c08df25eefe9b5274a4d66b56a"
+  },
+  "task": "Review Sprint 001 MCP SQL Server implementation and continue only with the explicitly recorded pending final validation and separate merge authorization."
+}
