@@ -1,0 +1,78 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Sprint 001 implementation authorized by the Product Owner on 2026-12-01",
+    "Create local commits and SpecForge checkpoint/handoff; do not push, merge, publish, tag or create a final release"
+  ],
+  "blockers": [
+    "No compatible SQL Server 2022 instance was available locally; AC-003, AC-005, AC-006 and runtime evidence for AC-007 remain pending.",
+    "SpecForge approval declarations have authenticity/effective-permission set to not_verified; preserve any readiness NEEDS_REVIEW/BLOCKED result as reported."
+  ],
+  "completed": [
+    "Implemented the 20 approved SQL-backed MCP tools with fixed queries, validated input schemas and structured responses.",
+    "Added SQL Server connection/configuration, stdio lifecycle, bounded result/window settings, sensitive-payload opt-ins and structured permission/feature errors.",
+    "Added minimal SQL Server Developer Compose demo, initializer, synthetic schema/data, Query Store settings and dedicated diagnostic identity with basic denied-write check.",
+    "Created Spanish and English portfolio documentation, permissions matrix, SVG banner, lockfile and local commits.",
+    "Node.js 24 clean install, strict TypeScript compilation, MCP stdio handshake and exact 20-tool discovery passed; Compose configuration parsed without starting SQL Server."
+  ],
+  "constraints": [
+    "Keep repository private. No push, merge, publication, tag or final release under this handoff.",
+    "Budget USD 0; no paid VM, emulation or complex OS modification.",
+    "Do not use sa as MCP runtime, grant broad roles or introduce arbitrary SQL/write operations.",
+    "Do not claim individual tool execution or SQL compatibility without real-engine evidence.",
+    "SpecForge Core v0.1.0 remains unchanged."
+  ],
+  "created_at": "2026-12-01T07:23:29Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/validation-status.md",
+      "summary": "Application validation ledger distinguishes compilation, protocol discovery and unrun SQL integration checks."
+    },
+    {
+      "reference": ".specforge/context/checkpoints/chk-672df7538171.json",
+      "summary": "SpecForge checkpoint identifies branch, HEAD, references, decisions, criteria and pending validation."
+    },
+    {
+      "reference": "tests/mcp-discovery.test.ts",
+      "summary": "Official MCP client discovered exactly 20 tools over stdio; no SQL connection was asserted."
+    },
+    {
+      "reference": "docs/architecture/permissions.md",
+      "summary": "Per-query SQL Server 2022 permission requirements and multi-database exposure are documented."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "codex/sprint-001-mcp-implementation",
+    "context_commit": "3ae04e532d7f9c52d8105d6ce5eedd721c702f51"
+  },
+  "handoff_id": "hof-d510da9e9ce5",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "91e527695a3efb1b0d3a7360f2bd9e3b6a57466bbe627c6250ef7319c8111fd5"
+  },
+  "next_action": "After committing this checkpoint/handoff, evaluate G0-G2 with the digest-bound evidence list, record their exact statuses, and stop for review. SQL Server connection and permission validation remain pending.",
+  "pending": [
+    "Run and record the exact SpecForge G0-G2 evaluations after the checkpoint commit; do not equate READY with authorization or effective permissions.",
+    "On a compatible SQL Server 2022 test instance, verify effective grants, connect, invoke get_server_info and confirm the dedicated login cannot INSERT demo data.",
+    "Review the implementation and branch; obtain separate explicit authorization before merge or publication."
+  ],
+  "project": {
+    "id": "mcp-sqlserver",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-sqlserver.git"
+  },
+  "recipient": {
+    "logical_id": "Architect and Product Owner",
+    "role": "reviewer"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "Codex",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-43b6413d8957",
+    "sha256": "f80a426d6128bb9db50b0006533148f71ba59977597050dd479b968413686d36"
+  },
+  "task": "Review Sprint 001 MCP SQL Server implementation and continue only with the explicitly recorded pending final validation and separate merge authorization."
+}

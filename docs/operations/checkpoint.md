@@ -4,10 +4,10 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-672df7538171` (schema 1.0).
-- Created (UTC): `2026-12-01T07:18:50Z`.
+- Checkpoint: `chk-43b6413d8957` (schema 1.0).
+- Created (UTC): `2026-12-01T07:23:17Z`.
 - Project: `mcp-sqlserver`; repository: `https://github.com/SalvadorAndrade/mcp-sqlserver.git`.
-- Branch: `codex/sprint-001-mcp-implementation`; context commit: `4594dd1adc3964e21c949e5b393c791c75193f06`.
+- Branch: `codex/sprint-001-mcp-implementation`; context commit: `3ae04e532d7f9c52d8105d6ce5eedd721c702f51`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
@@ -43,16 +43,13 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - `README.md` — Added Spanish portfolio README, tool catalog, setup, security and validation status.
 - `README.en.md` — Added equivalent English portfolio README.
 - `.specforge` — Recorded resolved Discovery decisions, declared approvals, readiness profile and acceptance catalog.
-- Not persisted: No compatible SQL Server instance was started or contacted; SQL integration claims remain pending.
-- Not persisted: No Git remote is configured in this local checkout, so no remote pull or push was performed.
 
 ## Blockers and pending work
 
-- B-SQL-VALIDATION — No compatible real SQL Server 2022 test instance was available on macOS ARM64. (owner: product_owner; recovery: Run the basic connection, get_server_info and write-denial checks later against an exclusively test local or remote SQL Server 2022 instance; do not use paid VM or emulation.)
-- B-GATE-REVIEW — SpecForge approval declarations remain authenticity/effective-permission unverified and applicable readiness gates must retain their evaluated state. (owner: architect/product_owner; recovery: Review the current gate evaluation and authorization record without relabeling unevidenced authenticity or effective permissions.)
-- Evaluate G0-G2 on the committed Sprint 001 state and record exact statuses; readiness never substitutes for owner authorization. (owner: implementer; phase: checkpoint closure)
+- No active implementation blockers recorded.
+- Evaluate G0-G2 using the committed digest-bound evidence references and retain exact statuses; readiness does not grant authorization. (owner: implementer; phase: checkpoint closure)
 - Validate SQL connectivity, get_server_info and denied INSERT against a compatible real SQL Server 2022 test instance. (owner: product_owner; phase: final Sprint 001 validation)
-- Review the local branch and implementation before any merge or publication. (owner: architect/product_owner; phase: before merge or publication)
+- Review the implementation and branch before any merge or publication. (owner: architect/product_owner; phase: before merge or publication)
 
 ## Constraints
 
@@ -64,7 +61,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Next action
 
-Evaluate SpecForge G0-G2 against the committed branch, record their exact status, generate the handoff, and stop for review before merge or publication.
+Evaluate SpecForge G0-G2 on this committed state with .specforge/readiness-evidence.json, record exact results, create the final handoff, and stop for review before merge or publication.
 
 ## Integrity and recovery
 
