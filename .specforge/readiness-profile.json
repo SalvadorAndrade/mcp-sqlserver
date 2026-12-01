@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "profile_id": "mcp-sql-mvp-discovery",
+  "project_type": "cli",
+  "maturity": "mvp",
+  "risk_classification": "high",
+  "activity": "discovery",
+  "minimum_python": "3.12",
+  "required_discovery_fields": ["project.objective", "requirements.functional", "requirements.non_functional", "scope.mvp", "constraints", "budget", "success_criteria"],
+  "require_stack": false,
+  "require_deployment": false,
+  "require_starter": false,
+  "require_context": true,
+  "require_evidence": false
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "specforge": {"version": "0.1.0"},
+  "project": {
+    "id": "mcp-sql-mvp-001",
+    "name": "MCP SQL Server — Lightweight MVP",
+    "slug": "mcp-sqlserver",
+    "type": "cli",
+    "maturity": "mvp",
+    "objective": "Servidor MCP stdio, seguro y de solo lectura, para observabilidad, diagnóstico, análisis histórico y optimización de consultas en Microsoft SQL Server.",
+    "state": "discovering",
+    "risk_classification": "high",
+    "visibility": "private"
+  },
+  "stack": {"status": "proposed", "language": "TypeScript strict / Node.js 24", "framework": "SDK oficial MCP TypeScript v2, Zod 4, mssql/Tedious", "database": "Microsoft SQL Server 2022 Developer para demo"},
+  "deployment": {"status": "proposed", "target": "local", "provider": "Docker Compose (demo)"},
+  "starter": {"status": "undecided"},
+  "agents": {"implementer": {"role": "implementer"}, "architect": {"role": "architect"}, "reviewer": {"role": "reviewer"}},
+  "budgets": {"cicd": {"additional_monthly_usd": 0}, "ai": {"additional_monthly_usd": 0}},
+  "context": {"source": "git", "remote_optional": false, "remote_provider": "GitHub"},
+  "skills": [],
+  "mcp": [],
+  "readiness_profile": ".specforge/readiness-profile.json",
+  "documentation": {
+    "product": "docs/planning/sprints/sprint-000-discovery.md",
+    "architecture": "docs/architecture/overview.md",
+    "acceptance": "docs/planning/acceptance.md",
+    "operations": "docs/operations/validation-status.md"
+  }
+}
