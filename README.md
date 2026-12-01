@@ -153,6 +153,7 @@ No usar `sysadmin`, `sa`, `db_owner`, `db_datareader` ni `db_datawriter` como id
 | Instalación reproducible y lockfile | `npm ci` correcta bajo Node.js 24.22.3. |
 | Compilación TypeScript strict | Correcta bajo Node.js 24.22.3. |
 | Inicio stdio y descubrimiento MCP de las 20 herramientas | Correctos mediante cliente MCP oficial sobre stdio; proceso registrado en stderr. |
+| Sintaxis de Docker Compose | Correcta con valores ficticios de `.env.example`; no se construyó ni inició ningún contenedor. |
 | Conexión real y `get_server_info` | Pendientes de instancia SQL Server 2022 compatible. |
 | Denegación básica de escritura del usuario dedicado | Implementada en bootstrap demo; pendiente de ejecución en SQL compatible. |
 | Docker SQL Server en este Mac ARM64 | No validado; imagen Linux de SQL Server requiere x86-64. |

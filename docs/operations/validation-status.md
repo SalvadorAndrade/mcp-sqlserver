@@ -15,7 +15,11 @@ As of 2026-12-01, Sprint 001 is implemented locally on `codex/sprint-001-mcp-imp
 | Check | State | Evidence / limit |
 |---|---|---|
 | SpecForge Core CLI | Executed | Core v0.1.0 installed into `/tmp/specforge-core-venv` following its private source install instructions. Core checkout is read-only and outside this repo. |
-| Discovery and Manifest | Re-evaluation required | Owner's resolution is recorded; the current brief and manifest need final SpecForge validation/evaluation after implementation and acceptance records are complete. |
+| Discovery and Manifest | Passed | `specforge discover` returned `COMPLETE` with no errors/contradictions; canonical Manifest validation returned `VALID`. These results do not grant authorization. |
+| SpecForge G0 | `READY` | Discovery inputs and approved decisions resolve. `authorization_granted=false`; readiness is not permission. |
+| SpecForge G1 | `NEEDS_REVIEW` | Manifest, stack and decision checks pass; the approval declarations' actor authenticity is unverified. |
+| SpecForge G2 | `NEEDS_REVIEW` | Acceptance catalog and digest-bound evidence pass; G1 and scope authorization remain `NEEDS_REVIEW` because authenticity/effective permission are unverified. No readiness grant is asserted. |
+| SpecForge context | `READY` at checkpoint `chk-43b6413d8957` | Restore and context audit pass; handoff `hof-d510da9e9ce5` is valid and grants no operations. A final checkpoint/handoff will include this gate report. |
 | Strict TypeScript build | Passed | `fnm exec --using 24.22.3 npm run build`. |
 | MCP stdio startup | Passed | Official MCP client completed handshake; server startup message appeared on stderr. |
 | Tool registration/discovery | Passed | MCP `tools/list` returned exactly the 20 approved tools and input schemas. This does not verify their SQL statements against SQL Server. |
@@ -27,4 +31,4 @@ As of 2026-12-01, Sprint 001 is implemented locally on `codex/sprint-001-mcp-imp
 
 ## Final SQL validation dependency
 
-The owner reclassified x86-64 as a final validation dependency. Implementation and MCP protocol checks are completed locally on macOS ARM64. Connect to an exclusively test SQL Server 2022 instance, verify effective least-privilege grants, run `get_server_info`, and confirm write denial before sprint closure or final tag/release. No paid machine, emulation, or complex operating-system change is in scope.
+The owner reclassified x86-64 as a final validation dependency. Implementation and MCP protocol checks are completed locally on macOS ARM64. Connect to an exclusively test SQL Server 2022 instance, verify effective least-privilege grants, run `get_server_info`, and confirm write denial before sprint closure or final tag/release. Until then Sprint 001 is **pending SQL validation**. G1/G2 remain `NEEDS_REVIEW`; those statuses are preserved, not reclassified. No paid machine, emulation, or complex operating-system change is in scope.
