@@ -1,7 +1,7 @@
 # Sprint 000 — Discovery & Architecture
 
 **GoalSpec:** MCP-SQL-MVP-001
-**Estado:** discovery documentada; checkpoint local pendiente de crear en SpecForge; no se autoriza implementación.
+**Estado:** discovery documentada; checkpoint y handoff SpecForge guardados localmente; no se autoriza implementación.
 **Presupuesto adicional:** USD 0.
 
 ## Stack propuesto
@@ -116,4 +116,4 @@ Las validaciones 1–6 aún no se han ejecutado. Las pruebas no excederán estos
 
 El brief pasó validación semántica inicial sin errores de esquema ni contradicciones; `discover` devolvió `NEEDS_INPUT` por dos preguntas bloqueantes: host x86-64 soportado y aprobación de permisos. La generación del catálogo de bootstrap está validada, pero sus tres perfiles disponibles no incluyen un starter Node MCP greenfield. Por ello no se elige ni se aplica un perfil incompatible. No se modifica SpecForge ni se crea código de aplicación en Sprint 000.
 
-Al cierre del sprint, generar checkpoint y handoff con el CLI oficial v0.1.0. Si el CLI no puede guardar el estado por no existir aún un commit Git base, registrar el bloqueo y solicitar autorización para hacer un commit local exclusivamente documental; no hacer push.
+El CLI oficial v0.1.0 guardó checkpoint y handoff localmente después de crear un commit Git base de documentación. Los artefactos se conservarán en `.specforge/context/`; no se hará push. La revisión final de contexto y su estado Git forman parte del handoff.

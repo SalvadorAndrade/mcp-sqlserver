@@ -1,0 +1,76 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Sprint 000 Discovery & Architecture",
+    "Inicialización SpecForge Core v0.1.0"
+  ],
+  "blockers": [
+    "Host de validación Linux x86-64 para SQL Server no identificado; Mac ARM64 actual no tiene soporte oficial de contenedor SQL Server.",
+    "Permisos SQL Server 2022 para login de diagnóstico requieren revisión y aprobación."
+  ],
+  "completed": [
+    "Brief de Discovery revisado por SpecForge; status NEEDS_INPUT y sin errores estructurales ni contradicciones.",
+    "Stack y arquitectura propuestos con investigación puntual de alternativas.",
+    "20 herramientas catalogadas, permisos y semántica de fuentes documentados.",
+    "Plan de dos sprints y criterios de aceptación básicos documentados.",
+    "Project Manifest validado con el esquema canónico de SpecForge Core 0.1.0.",
+    "Checkpoint y handoff guardados localmente; commit documental solo local en rama de trabajo."
+  ],
+  "constraints": [
+    "No iniciar Sprint 001 ni crear código de aplicación con la autorización actual.",
+    "No publicar repositorio, push ni merge a main.",
+    "Mantener el repositorio privado.",
+    "Presupuesto adicional USD 0.",
+    "No reutilizar código empresarial ajeno ni modificar SpecForge."
+  ],
+  "created_at": "2026-12-01T04:36:18Z",
+  "evidence": [
+    {
+      "reference": ".specforge/discovery/brief.json",
+      "summary": "Discovery devuelve NEEDS_INPUT con dos bloqueos documentados."
+    },
+    {
+      "reference": "docs/planning/sprints/sprint-000-discovery.md",
+      "summary": "Arquitectura propuesta, stack y decisiones pendientes."
+    },
+    {
+      "reference": "docs/operations/validation-status.md",
+      "summary": "Estado de validación comprobada y no comprobada."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "codex/sprint-000-discovery-architecture",
+    "context_commit": "7d328913ba81cbc6b5ce7f0706e2d985a32892a3"
+  },
+  "handoff_id": "hof-1e940a83eef8",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "09bc4eb0003f7bbe108695a249eca4ef327eded68e4cfe94b54f1d6b6fabb1d0"
+  },
+  "next_action": "Entregar el handoff y esperar resolución de bloqueos y autorización explícita para Sprint 001.",
+  "pending": [
+    "Obtener host/VM x86-64 compatible y sin costo para validar el SQL Server 2022 demo.",
+    "Revisar/aprobar grants mínimos de SQL Server 2022 y matriz permisos-herramienta.",
+    "Resolver decisiones no bloqueantes del brief antes de cerrar diseño de Sprint 001.",
+    "Esperar autorización expresa antes de implementar; no publicar ni mergear sin aprobación."
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-sqlserver.git"
+  },
+  "recipient": {
+    "logical_id": "siguiente agente / ChatGPT",
+    "role": "implementer"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "Salvador Martínez Andrade",
+    "role": "product_owner"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-f11c25c72af6",
+    "sha256": "46f5fd7fca6b1c3b30fd43556b5baba102f7561886723aa8f48255af5d2f6865"
+  },
+  "task": "Recibir el cierre de Sprint 000 del MCP SQL Server y continuar únicamente cuando el product owner resuelva los bloqueos y autorice Sprint 001."
+}

@@ -1,0 +1,137 @@
+{
+  "acceptance_refs": [
+    "AC-001",
+    "AC-002",
+    "AC-003",
+    "AC-004",
+    "AC-005",
+    "AC-006",
+    "AC-007"
+  ],
+  "authorized_scope": [
+    "Inicialización SpecForge Core v0.1.0",
+    "Sprint 000 Discovery & Architecture",
+    "Investigación puntual y validación de documentación"
+  ],
+  "blockers": [
+    {
+      "id": "B-001",
+      "owner": "product_owner",
+      "recovery": "Asignar host/VM x86-64 soportado antes de probar la demo SQL; no asumir soporte de emulación ARM.",
+      "summary": "No se identificó un host o VM x86-64 sin costo con Docker para SQL Server 2022 soportado."
+    },
+    {
+      "id": "B-002",
+      "owner": "product_owner",
+      "recovery": "Revisar la matriz least-privilege y autorizar los grants estrictamente necesarios antes de Sprint 001.",
+      "summary": "La matriz propuesta de permisos SQL Server 2022 requiere aprobación y verificación por herramienta."
+    }
+  ],
+  "changes": [
+    {
+      "path": ".specforge/discovery/brief.json",
+      "summary": "Brief de Discovery para GoalSpec MCP-SQL-MVP-001."
+    },
+    {
+      "path": ".specforge/project-manifest.json",
+      "summary": "Manifest canónico con selecciones de stack propuestas y proyecto privado."
+    },
+    {
+      "path": ".specforge/readiness-profile.json",
+      "summary": "Perfil de readiness de descubrimiento."
+    },
+    {
+      "path": "docs/planning/sprints/sprint-000-discovery.md",
+      "summary": "Arquitectura, stack, catálogo, investigación, seguridad, Docker, gates y decisiones pendientes."
+    },
+    {
+      "path": "docs/planning/sprints/handoff-sprint-000.md",
+      "summary": "Resumen para el siguiente agente y límites de autorización."
+    },
+    {
+      "path": "docs/planning/acceptance.md",
+      "summary": "Criterios futuros de aceptación y estado no ejecutado."
+    },
+    {
+      "path": "docs/architecture/overview.md",
+      "summary": "Resumen arquitectónico propuesto."
+    },
+    {
+      "path": "docs/operations/validation-status.md",
+      "summary": "Ledger de evidencia y limitaciones actuales."
+    }
+  ],
+  "checkpoint_id": "chk-f11c25c72af6",
+  "constraints": [
+    "No iniciar implementación sin nueva autorización.",
+    "No publicar ni hacer merge a main.",
+    "Mantener privado el repositorio.",
+    "Presupuesto adicional USD 0.",
+    "No modificar SpecForge ni reutilizar código de otros proyectos empresariales."
+  ],
+  "created_at": "2026-12-01T04:35:48Z",
+  "decision_refs": [],
+  "evidence": [
+    {
+      "kind": "command",
+      "path": ".specforge/discovery/brief.json",
+      "result": "passed",
+      "summary": "SpecForge Discovery no reportó errores ni contradicciones y quedó en NEEDS_INPUT por dos decisiones bloqueantes."
+    },
+    {
+      "kind": "command",
+      "path": ".specforge/project-manifest.json",
+      "result": "passed",
+      "summary": "Project Manifest pasó validación del esquema canónico SpecForge Core 0.1.0."
+    },
+    {
+      "kind": "command",
+      "path": "docs/planning/sprints/sprint-000-discovery.md",
+      "result": "informational",
+      "summary": "Catálogo de bootstrap validado; no hay perfil greenfield de Node MCP compatible."
+    }
+  ],
+  "git": {
+    "branch": "codex/sprint-000-discovery-architecture",
+    "context_commit": "7d328913ba81cbc6b5ce7f0706e2d985a32892a3",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Entregar al product owner el checkpoint y handoff de Sprint 000; esperar decisiones y autorización antes de Sprint 001.",
+  "non_persisted_information": [
+    "La verificación del host Mac ARM64 y el estado de Docker fue observada localmente; no se ejecutó SQL Server.",
+    "Versiones de dependencias consultadas son metadatos al 2026-11-30 y no están instaladas ni lockeadas."
+  ],
+  "objective": "Cerrar Discovery & Architecture del MVP MCP SQL Server y entregar handoff sin iniciar implementación.",
+  "pending": [
+    {
+      "owner": "product_owner",
+      "phase": "antes de Sprint 001",
+      "summary": "Resolver decisiones bloqueantes y no bloqueantes registradas en el brief."
+    },
+    {
+      "owner": "product_owner",
+      "phase": "siguiente sprint",
+      "summary": "Obtener autorización explícita para iniciar Sprint 001."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-sqlserver.git"
+  },
+  "references": [],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "product_owner",
+    "session_id": "codex-sprint-000-2026-11-30"
+  },
+  "sprint": {
+    "id": "S000",
+    "task_id": null
+  }
+}

@@ -2,7 +2,7 @@
 
 **Proyecto:** MCP SQL Server — Lightweight MVP (`MCP-SQL-MVP-001`)
 **Fecha:** 2026-11-30
-**Estado:** Discovery completada; Sprint 001 no autorizado.
+**Estado:** Discovery completada; Sprint 001 no autorizado. Checkpoint y handoff oficiales SpecForge guardados localmente en `.specforge/context/`.
 
 ## Resultado
 
@@ -27,6 +27,6 @@ Build Node 24; arranque stdio; conexión SQL; discovery de herramientas; invocac
 
 ## Estado SpecForge / Git
 
-La inicialización oficial Core v0.1.0 está instalada en entorno aislado y su integridad fue comprobada. El repositorio remoto vacío se clonó como privado y se trabaja en la rama local `codex/sprint-000-discovery-architecture`. No existía historial Git, por lo que el primer `restore`/`context-audit` no pudo anclar estado a un HEAD. El catálogo de perfiles se valida, pero no contiene perfil greenfield Node MCP. No se aplicó bootstrap.
+La inicialización oficial Core v0.1.0 está instalada en entorno aislado y su integridad fue comprobada. El repositorio remoto vacío se clonó como privado y se trabaja en la rama local `codex/sprint-000-discovery-architecture`. Para anclar el contexto se creó un commit local exclusivamente documental. El catálogo de perfiles se valida, pero no contiene perfil greenfield Node MCP. No se aplicó bootstrap.
 
-El checkpoint oficial debe crearse con `specforge checkpoint create` y verificarse con `specforge restore` / `specforge context-audit` según la CLI v0.1.0. Si las restricciones de CLI requieren un commit base, pedir autorización separada antes de cualquier commit documental. No hacer push, merge, release ni empezar Sprint 001 hasta autorización explícita.
+Los comandos `specforge checkpoint`, `specforge handoff create`, `specforge restore` y `specforge context-audit` se ejecutaron localmente. El checkpoint/handoff y los archivos de contexto se conservarán en la rama local; no hacer push, merge, release ni empezar Sprint 001 hasta autorización explícita.

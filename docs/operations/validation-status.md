@@ -1,6 +1,6 @@
 # Operational and validation status
 
-As of 2026-11-30, this repository is at Sprint 000 Discovery & Architecture. Its GitHub remote is private and the working branch is `codex/sprint-000-discovery-architecture`. No application source, Dockerfile, Compose file, package manifest, environment file, or release artifact has been created.
+As of 2026-11-30, this repository is at Sprint 000 Discovery & Architecture. Its GitHub remote is private and the working branch is `codex/sprint-000-discovery-architecture`. A documentation-only local commit and SpecForge checkpoint/handoff exist. No application source, Dockerfile, Compose file, package manifest, environment file, or release artifact has been created.
 
 ## Environment
 
@@ -16,7 +16,9 @@ As of 2026-11-30, this repository is at Sprint 000 Discovery & Architecture. Its
 |---|---|
 | SpecForge bootstrap catalog schema validation | Passed |
 | SpecForge Discovery brief structure/contradictions | No schema errors or contradictions; status `NEEDS_INPUT` |
-| SpecForge canonical Project Manifest | Pending correction and validation |
+| SpecForge canonical Project Manifest | Passed schema and semantic validation |
+| SpecForge checkpoint and handoff | Saved locally; source checkpoint and integrity verified |
+| SpecForge readiness G0 | Blocked by active discovery blockers; no readiness grant |
 | TypeScript compile | Not applicable; no implementation |
 | MCP startup/tool discovery/invocation | Not run |
 | SQL Server connection | Not run |
