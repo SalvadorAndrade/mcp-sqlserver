@@ -16,7 +16,7 @@
   },
   {
     "path": ".specforge/acceptance-catalog.json",
-    "sha256": "f63f105bad720c9157b70d80fa9616995e66eeeb78a4c5b03016094641779a97",
+    "sha256": "c5cbbbe517febaff9d2d3dc61fbfe52763914dd9b2e1ed691824c263dcfdc463",
     "purpose": "Acceptance criterion IDs and digest-bound evidence"
   },
   {
