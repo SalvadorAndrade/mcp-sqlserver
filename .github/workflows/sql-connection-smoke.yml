@@ -1,0 +1,70 @@
+name: SQL Server connection smoke test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sql-connection:
+    name: SQL Server 2022 and MCP integration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      SQL_HOST: 127.0.0.1
+      SQL_PORT: 1433
+      SQL_USER: mcp_diagnostics
+      SQL_ENCRYPT: 'false'
+      SQL_TRUST_SERVER_CERTIFICATE: 'true'
+      SQL_DATABASE_ALLOWLIST: PortfolioDemo
+      SQL_CONNECTION_TIMEOUT_MS: 10000
+      SQL_QUERY_TIMEOUT_MS: 30000
+      SQL_POOL_MAX: 5
+      ALLOW_SQL_TEXT: 'false'
+      ALLOW_EXECUTION_PLANS: 'false'
+      DEFAULT_RESULT_LIMIT: 20
+      MAX_RESULT_LIMIT: 100
+      DEFAULT_HISTORY_HOURS: 24
+      MAX_HISTORY_DAYS: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Compile TypeScript
+        run: npm run build
+
+      - name: Create masked run-only demo credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          sa_password="DemoAa1!$(openssl rand -hex 18)"
+          mcp_password="McpAa1!$(openssl rand -hex 18)"
+          echo "::add-mask::$sa_password"
+          echo "::add-mask::$mcp_password"
+          {
+            printf 'SQL_SA_PASSWORD=%s\n' "$sa_password"
+            printf 'SQL_PASSWORD=%s\n' "$mcp_password"
+          } >> "$GITHUB_ENV"
+
+      - name: Start SQL Server 2022 and wait for healthy state
+        run: docker compose up -d --wait --wait-timeout 240 sqlserver
+
+      - name: Initialize demo and verify write denial
+        run: npm run demo:init
+
+      - name: Verify MCP discovery, SQL connection, and effective read permissions
+        run: npm run smoke:sql
+
+      - name: Remove SQL Server containers and temporary data
+        if: always()
+        run: docker compose --env-file .env.example down --volumes --remove-orphans

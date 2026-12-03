@@ -11,6 +11,7 @@
     "start": "node --env-file-if-exists=.env dist/src/index.js",
     "test": "vitest run",
     "smoke:mcp": "vitest run tests/mcp-discovery.test.ts",
+    "smoke:sql": "vitest run tests/sql-integration.test.ts",
     "demo:init": "node --env-file-if-exists=.env dist/src/demo/init.js"
   },
   "dependencies": {

@@ -56,12 +56,22 @@
   },
   {
     "path": "README.md",
-    "sha256": "2e75f54acc9aaa5b4435713ba1108186c7a006124c8c5d7be322d9e2d0f0306a",
+    "sha256": "8157270c491f5631949baa820d1ab7d3e5b17cf647ccb69422db78c366f9accf",
     "purpose": "Spanish installation, security, usage and validation documentation"
   },
   {
     "path": "README.en.md",
-    "sha256": "163b42372beaaccde71b405788583e6a86006dec645a796fb2865080c1450d62",
+    "sha256": "9f166f918a266a045874e50fb876bb3a9cb94d43155b49555e4f5a4797024f3a",
     "purpose": "English installation, security, usage and validation documentation"
+  },
+  {
+    "path": ".github/workflows/sql-connection-smoke.yml",
+    "sha256": "fe2b48f91ee0f15f528fd9ebc3724a72476c55c793aec2aeb3fbc7df3cfdbc77",
+    "purpose": "Prepared manual SQL Server 2022 validation workflow; not yet run."
+  },
+  {
+    "path": "tests/sql-integration.test.ts",
+    "sha256": "4b7da0ad0196aacb3e3697538a2fca2dd9faea8df5a9130103a06a27dbe3ef9d",
+    "purpose": "Prepared bounded MCP-to-SQL integration smoke test; not yet run against SQL Server."
   }
 ]
