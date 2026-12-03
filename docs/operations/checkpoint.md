@@ -4,11 +4,11 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-a52e9b0f2491` (schema 1.0).
-- Created (UTC): `2026-12-03T03:39:28Z`.
+- Checkpoint: `chk-b4c9bd2cf7df` (schema 1.0).
+- Created (UTC): `2026-12-03T05:59:36Z`.
 - Project: `mcp-sqlserver`; repository: `https://github.com/SalvadorAndrade/mcp-sqlserver.git`.
-- Branch: `codex/sprint-001-mcp-implementation`; context commit: `94d9bac597571a53625ac318d7039a53aa8f3e96`.
-- Working tree at capture: `clean`.
+- Branch: `codex/sprint-001-mcp-implementation`; context commit: `520d84de7ee3fe0490e9ed2d79dbd2f64df95bd7`.
+- Working tree at capture: `dirty`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
@@ -20,23 +20,23 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Authorized scope and references
 
-- Sprint 001 implementation authorized by the Product Owner on 2026-12-01
-- Implement exactly the 20 approved SQL-backed tools, Docker demo, proportionate local validation, bilingual documentation and reusable visual identity
-- Create local commits and SpecForge checkpoint/handoff; do not push, merge, publish, tag or create a final release
+- Product Owner authorization on 2026-12-02: keep repository public and remove legacy corporate/project references from current files and complete local Git history.
+- Push sanitized codex/sprint-001-mcp-implementation to origin as a normal new-branch/fast-forward push; no force push.
+- Set codex/sprint-001-mcp-implementation as default if needed for workflow_dispatch, then run the standard free GitHub Actions SQL validation workflow.
+- No merge to main, tag, or release.
+- Push sanitized branch without force to origin/codex/sprint-001-mcp-implementation.
+- Set codex/sprint-001-mcp-implementation as default on SalvadorAndrade/mcp-sqlserver if required for workflow_dispatch.
+- Dispatch and observe the manual SQL validation workflow on the standard free Ubuntu runner.
 - Decisions: DC-001, DC-002, DC-003, DC-004.
 - Acceptance: AC-001, AC-002, AC-003, AC-004, AC-005, AC-006, AC-007.
 
 ## Evidence
 
-- [passed/command] Under Node.js 24.22.3, npm ci, strict TypeScript build and MCP stdio smoke test completed successfully. (`docs/operations/validation-status.md`)
-- [passed/test] Official MCP client over stdio discovered exactly the 20 approved tools and input schemas. (`tests/mcp-discovery.test.ts`)
-- [passed/command] Docker Compose syntax validated with .env.example; no images or containers were built or started. (`compose.yaml`)
-- [passed/command] G2 digest-bound evidence references and acceptance criteria resolved as READY. (`.specforge/readiness-evidence.json`)
-- [informational/artifact] SpecForge G0 is READY; G1 and G2 are NEEDS_REVIEW because the approval declarations’ authenticity/effective permission are not verified. No readiness grant is asserted. (`.specforge/readiness-profile.json`)
-- [pending/test] Real SQL Server connection, get_server_info, effective grants and write-denial validation remain pending on a compatible test instance. (`docs/operations/validation-status.md`)
-- [passed/command] Standalone strict TypeScript type-check passed. The integration test was not run because no SQL Server test engine was started. (`tests/sql-integration.test.ts`)
-- [informational/artifact] Manual workflow_dispatch file parsed as YAML, uses ubuntu-24.04 with a 15-minute timeout, masked run-only demo credentials and always cleanup. It has not been pushed or dispatched. (`.github/workflows/sql-connection-smoke.yml`)
-- [pending/command] GitHub repo is public and empty. Private Actions zero-cost allowance is unverified; no push, visibility change or workflow run was performed. (`docs/operations/validation-status.md`)
+- [passed/command] GitHub personal owner/repository/visibility verified; sanitized branch is clean and remote has no refs before push. (`docs/operations/validation-status.md`)
+- [passed/command] History scan covered 16 reachable commits and 585 blob snapshots: no legacy identity, private-key, recognizable GitHub/AWS token or non-demo literal credential matches. (`docs/operations/validation-status.md`)
+- [passed/command] Node 24 strict TypeScript build, official MCP discovery (20 tools), integration-test strict type-check, Compose config and SpecForge Discovery/Manifest validation passed. (`docs/operations/validation-status.md`)
+- [informational/artifact] Manual ubuntu-24.04 SQL Server 2022 smoke workflow; not run yet. (`.github/workflows/sql-connection-smoke.yml`)
+- [pending/test] Real SQL connection, get_server_info, representative read permissions and write denial require the authorized GitHub Actions run. (`tests/sql-integration.test.ts`)
 
 ## Changes and unpersisted information
 
@@ -51,25 +51,26 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - `README.md` — Recorded the manual workflow and exact pending validation/publication state in Spanish.
 - `README.en.md` — Recorded the manual workflow and exact pending validation/publication state in English.
 - `docs/operations/validation-status.md` — Updated remote visibility, ref state, cost constraint, static review and validation ledger.
+- At capture, unpersisted paths: `.specforge/context/checkpoints/chk-15cb2e5e7bec.json`, `.specforge/context/current.json`, `docs/operations/checkpoint.md`.
 
 ## Blockers and pending work
 
 - No active implementation blockers recorded.
-- Authorize changing the currently public empty repository to private and pushing the local Sprint 001 branch; no push is authorized yet. (owner: product_owner; phase: private publication authorization)
-- Confirm zero-cost private GitHub Actions eligibility and default-branch setup, then authorize the controlled manual workflow run to validate connection, get_server_info, effective read permissions and denied INSERT. (owner: product_owner; phase: SQL integration execution)
-- Review the implementation and preserve the separate authorization gate for any merge, tag or release. (owner: architect/product_owner; phase: before merge or release)
+- Push the sanitized branch, set it default if GitHub does not, and dispatch the free ubuntu-24.04 SQL Server 2022 smoke workflow. (owner: implementer; phase: public validation)
+- Record real results, resolve only blocking connection/configuration/security issues, then publish updated SpecForge checkpoint and handoff. (owner: implementer; phase: after workflow)
+- No merge to main, tag, or release is authorized in this task. (owner: product_owner; phase: release)
 
 ## Constraints
 
-- Keep the repository private; no push, merge, publication, tag or final release.
-- Additional budget USD 0; no paid host, emulation or complex operating-system changes.
-- Do not use sa as the MCP runtime identity, grant broad database roles, or expose arbitrary SQL/write operations.
-- Do not claim SQL connection, tool execution, permissions or compatibility that were not verified against a real engine.
-- Do not modify SpecForge Core v0.1.0 or reuse business/employer code.
+- Keep repository public; owner authorized public push and standard free GitHub-hosted Ubuntu Actions run; additional budget USD 0.
+- No force push, merge to main, tag, or release.
+- No sa runtime principal, broad DB roles, arbitrary SQL, DDL/DML tools, or secret logging.
+- Do not claim SQL validation until the manual workflow succeeds against its real SQL Server 2022 Developer container.
+- SpecForge Core v0.1.0 remains unmodified.
 
 ## Next action
 
-Await review and explicit authorization to make the repository private and publish the prepared branch. Confirm private Actions cost eligibility and ensure this workflow is on the default branch before dispatch. Do not merge, tag or release.
+Push this sanitized branch normally to the currently empty public origin, make it default if needed for workflow_dispatch, run the SQL validation workflow, update actual validation results, then regenerate/publish the final checkpoint and handoff. Do not merge, tag or release.
 
 ## Integrity and recovery
 
