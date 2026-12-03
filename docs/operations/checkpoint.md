@@ -4,10 +4,10 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-e6c03cb5f0b7` (schema 1.0).
-- Created (UTC): `2026-12-01T07:28:09Z`.
+- Checkpoint: `chk-a52e9b0f2491` (schema 1.0).
+- Created (UTC): `2026-12-03T03:39:28Z`.
 - Project: `mcp-sqlserver`; repository: `https://github.com/SalvadorAndrade/mcp-sqlserver.git`.
-- Branch: `codex/sprint-001-mcp-implementation`; context commit: `3719bc4c0306209e3650c5c36ace92e7fef268ba`.
+- Branch: `codex/sprint-001-mcp-implementation`; context commit: `94d9bac597571a53625ac318d7039a53aa8f3e96`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
@@ -34,6 +34,9 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - [passed/command] G2 digest-bound evidence references and acceptance criteria resolved as READY. (`.specforge/readiness-evidence.json`)
 - [informational/artifact] SpecForge G0 is READY; G1 and G2 are NEEDS_REVIEW because the approval declarations’ authenticity/effective permission are not verified. No readiness grant is asserted. (`.specforge/readiness-profile.json`)
 - [pending/test] Real SQL Server connection, get_server_info, effective grants and write-denial validation remain pending on a compatible test instance. (`docs/operations/validation-status.md`)
+- [passed/command] Standalone strict TypeScript type-check passed. The integration test was not run because no SQL Server test engine was started. (`tests/sql-integration.test.ts`)
+- [informational/artifact] Manual workflow_dispatch file parsed as YAML, uses ubuntu-24.04 with a 15-minute timeout, masked run-only demo credentials and always cleanup. It has not been pushed or dispatched. (`.github/workflows/sql-connection-smoke.yml`)
+- [pending/command] GitHub repo is public and empty. Private Actions zero-cost allowance is unverified; no push, visibility change or workflow run was performed. (`docs/operations/validation-status.md`)
 
 ## Changes and unpersisted information
 
@@ -43,12 +46,18 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - `README.md` — Added Spanish portfolio README, tool catalog, setup, security and validation status.
 - `README.en.md` — Added equivalent English portfolio README.
 - `.specforge` — Recorded resolved Discovery decisions, declared approvals, readiness profile and acceptance catalog.
+- `.github/workflows/sql-connection-smoke.yml` — Added a manual x86-64 GitHub Actions SQL Server 2022 integration smoke workflow.
+- `tests/sql-integration.test.ts` — Added a bounded MCP protocol integration check for engine metadata and representative read permissions; not yet run against SQL.
+- `README.md` — Recorded the manual workflow and exact pending validation/publication state in Spanish.
+- `README.en.md` — Recorded the manual workflow and exact pending validation/publication state in English.
+- `docs/operations/validation-status.md` — Updated remote visibility, ref state, cost constraint, static review and validation ledger.
 
 ## Blockers and pending work
 
 - No active implementation blockers recorded.
-- Connect to a compatible SQL Server 2022 test instance, verify effective least-privilege grants, invoke get_server_info and confirm denied INSERT. (owner: product_owner; phase: final Sprint 001 validation)
-- Review the implementation and local branch; obtain separate explicit authorization before merge or publication. (owner: architect/product_owner; phase: before merge or publication)
+- Authorize changing the currently public empty repository to private and pushing the local Sprint 001 branch; no push is authorized yet. (owner: product_owner; phase: private publication authorization)
+- Confirm zero-cost private GitHub Actions eligibility and default-branch setup, then authorize the controlled manual workflow run to validate connection, get_server_info, effective read permissions and denied INSERT. (owner: product_owner; phase: SQL integration execution)
+- Review the implementation and preserve the separate authorization gate for any merge, tag or release. (owner: architect/product_owner; phase: before merge or release)
 
 ## Constraints
 
@@ -60,7 +69,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Next action
 
-Run the final SpecForge G0-G2 evaluation after checkpoint persistence, report exact states, and stop for review before merge or publication.
+Await review and explicit authorization to make the repository private and publish the prepared branch. Confirm private Actions cost eligibility and ensure this workflow is on the default branch before dispatch. Do not merge, tag or release.
 
 ## Integrity and recovery
 

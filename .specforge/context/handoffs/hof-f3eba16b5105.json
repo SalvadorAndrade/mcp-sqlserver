@@ -1,0 +1,86 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Sprint 001 implementation authorized by the Product Owner on 2026-12-01",
+    "Create local commits and SpecForge checkpoint/handoff; do not push, merge, publish, tag or create a final release"
+  ],
+  "blockers": [],
+  "completed": [
+    "Implemented the 20 approved SQL-backed MCP tools with validated schemas, fixed parameterized queries, limits, timeouts and structured limitations.",
+    "Added the SQL Server connection/pool, stdio lifecycle, demo initializer, Dockerfile, Compose file, synthetic database and dedicated diagnostic login setup.",
+    "Completed Spanish and English README, SQL Server 2022 permission matrix, portfolio SVG and SpecForge Discovery/readiness/acceptance records.",
+    "Clean npm ci, TypeScript strict build, official MCP stdio handshake/tool discovery (20 tools), and Docker Compose config validation passed locally.",
+    "SpecForge G0 evaluated READY; G1 and G2 evaluated NEEDS_REVIEW. G2 acceptance and digest-bound evidence checks pass; approval authenticity/effective permission remain unverified.",
+    "Prepared a manual GitHub Actions workflow on ubuntu-24.04 with SQL Server 2022 Developer, masked run-only credentials, a 15-minute cap and unconditional cleanup.",
+    "Added one bounded MCP protocol integration check for SQL Server version, schema visibility, database performance state and server performance state; it is typechecked but not run against SQL.",
+    "Re-ran local TypeScript build, MCP discovery, Compose syntax and integration-test type-check. Updated bilingual status and remote/billing notes."
+  ],
+  "constraints": [
+    "Keep repository private. No push, merge, publication, tag or final release under this handoff.",
+    "Budget USD 0; no paid VM, emulation or complex OS modification.",
+    "Do not use sa as MCP runtime, grant broad roles or introduce arbitrary SQL/write operations.",
+    "Do not claim individual tool execution or SQL compatibility without real-engine evidence.",
+    "SpecForge Core v0.1.0 remains unchanged.",
+    "The GitHub repository is currently public; do not push until it is made private with explicit authorization.",
+    "Private GitHub Actions allowance is not confirmed; do not run unless USD 0 eligibility is verified.",
+    "The workflow_dispatch file must be present on the default branch before GitHub will offer manual dispatch."
+  ],
+  "created_at": "2026-12-03T03:39:35Z",
+  "evidence": [
+    {
+      "reference": ".specforge/readiness-profile.json",
+      "summary": "Final gate states after checkpoint persistence: G0 READY, G1 NEEDS_REVIEW, G2 NEEDS_REVIEW; no readiness authorization is granted."
+    },
+    {
+      "reference": ".specforge/readiness-evidence.json",
+      "summary": "Digest-bound references used by G2; acceptance/evidence checks pass but no SQL execution is asserted."
+    },
+    {
+      "reference": "docs/operations/validation-status.md",
+      "summary": "Current validation ledger distinguishes completed local checks from pending SQL integration and permissions."
+    },
+    {
+      "reference": "tests/mcp-discovery.test.ts",
+      "summary": "MCP stdio smoke test verified discovery of exactly 20 tools; it did not connect to SQL Server."
+    },
+    {
+      "reference": "docs/architecture/permissions.md",
+      "summary": "Least-privilege matrix documents SQL Server 2022 grants and instance-wide exposure risks."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "codex/sprint-001-mcp-implementation",
+    "context_commit": "94d9bac597571a53625ac318d7039a53aa8f3e96"
+  },
+  "handoff_id": "hof-f3eba16b5105",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "c13847ec31c298e29041c0b99257ceeebe50391287aea189c16028723b17255a"
+  },
+  "next_action": "Stop for independent review and request explicit authorization for private visibility, branch push, and the controlled manual Actions run. No merge, tag or release.",
+  "pending": [
+    "Repository is currently public and empty. Await explicit authorization before changing visibility to private and pushing the branch.",
+    "Confirm zero-cost private Actions eligibility and default-branch availability; then obtain authorization before manually executing the integration workflow.",
+    "Run real SQL Server connection/get_server_info/read-permission/write-denial checks; until then Sprint 001 remains pending SQL validation.",
+    "Keep merge, tag and release behind separate explicit authorization."
+  ],
+  "project": {
+    "id": "mcp-sqlserver",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-sqlserver.git"
+  },
+  "recipient": {
+    "logical_id": "Architect and Product Owner",
+    "role": "reviewer"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "Codex",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-a52e9b0f2491",
+    "sha256": "fc757e7cdfa320948f67c2ec078d72981b7f7cdb786752d0d82fb5b8b4827bf3"
+  },
+  "task": "Review Sprint 001 MCP SQL Server implementation and continue only with the explicitly recorded pending final validation and separate merge authorization."
+}
