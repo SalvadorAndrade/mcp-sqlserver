@@ -5,12 +5,10 @@
     "actor": "Salvador Martínez Andrade",
     "role": "product_owner"
   },
-  "action": "scope.local_implementation_and_public_validation",
+  "action": "scope.local_implementation",
   "scope": [
     "project:mcp-sql-mvp-001",
-    "activity:implementation",
-    "activity:push_sanitized_branch",
-    "activity:github_actions_workflow_dispatch"
+    "activity:implementation"
   ],
   "destination": "repository-root",
   "budget": {
@@ -18,7 +16,7 @@
     "amount": 0
   },
   "source_reference": "docs/approvals/sprint-001-authorization.md",
-  "valid_from": "2026-12-03T04:38:10Z",
+  "valid_from": "2026-12-01T06:39:08Z",
   "authenticity": "not_verified",
   "effective_permission": "not_verified"
 }

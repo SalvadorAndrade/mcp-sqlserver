@@ -76,7 +76,7 @@
   },
   {
     "path": ".specforge/approvals/sprint-001-implementation.json",
-    "sha256": "28787fb6f2a0e52f56f78223b223ff7a59eacd382fb1b52738baaac7c7ecba63",
+    "sha256": "5867f1399f2af9a22aaaafe5611339213bab6ad61901f4d8ae51ba9abcd6fe97",
     "purpose": "Owner approval update for sanitized public branch push and manual free Actions validation."
   },
   {
