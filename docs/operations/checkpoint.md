@@ -4,10 +4,10 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-fab0cfaea05e` (schema 1.0).
-- Created (UTC): `2026-12-03T15:58:35Z`.
+- Checkpoint: `chk-40e31d2cc4e6` (schema 1.0).
+- Created (UTC): `2026-12-03T16:00:06Z`.
 - Project: `mcp-sqlserver`; repository: `https://github.com/SalvadorAndrade/mcp-sqlserver.git`.
-- Branch: `codex/sprint-001-mcp-implementation`; context commit: `dd808c3e0ff052d812858e39b2229426f934a182`.
+- Branch: `codex/sprint-001-mcp-implementation`; context commit: `8e948da9e64d5d69b0c5a0071d8246950734f0f7`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
@@ -32,7 +32,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Evidence
 
-- [passed/command] GitHub account SalvadorAndrade, public repository, default branch and remote ref verified; sanitized branch pushed without force and remote HEAD matched local. (`docs/operations/validation-status.md`)
+- [passed/command] Verified SalvadorAndrade personal repository and public visibility. Initial sanitized branch push succeeded and GitHub selected it as default; final documentation/context commits are being prepared for a normal fast-forward push. (`docs/operations/validation-status.md`)
 - [passed/command] Reachable-history scan found no target organization/project identity strings, private key blocks, GitHub token patterns or AWS access-key patterns; .env.example holds fictitious placeholders and Actions credentials were generated per-run and masked. (`docs/operations/validation-status.md`)
 - [passed/artifact] GitHub Actions run 47143539497 succeeded on ubuntu-24.04.5 x86-64 in 49 seconds; Node.js 24 install and strict TypeScript build passed, SQL Server 2022 Developer initialized, MCP discovered 20 tools, container/volume/network cleanup passed. (`.github/workflows/sql-connection-smoke.yaml`)
 - [passed/test] Run 47143539497 connected via MCP to SQL Server major version 16 Developer and successfully invoked get_server_info, inspect_schema, get_query_history with Query Store, and get_wait_statistics. (`tests/sql-integration.test.ts`)
@@ -53,6 +53,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 ## Blockers and pending work
 
 - No active implementation blockers recorded.
+- Push the final validation documentation and updated SpecForge checkpoint/handoff by normal fast-forward to the already authorized branch. (owner: implementer; phase: checkpoint publication)
 - Review the completed branch and validation evidence before separately authorizing any merge or release action. (owner: product_owner; phase: independent review)
 
 ## Constraints
@@ -66,7 +67,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Next action
 
-Sprint 001 implementation and required SQL validation are complete. Stop for independent review; do not merge, tag, or release without separate authorization.
+Publish the final validation documentation and SpecForge checkpoint/handoff with a normal fast-forward push. Then stop for independent review; do not merge, tag, or release without separate authorization.
 
 ## Integrity and recovery
 

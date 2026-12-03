@@ -1,0 +1,89 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Product Owner authorization on 2026-12-02: keep repository public and remove legacy corporate/project references from current files and complete local Git history.",
+    "Push sanitized codex/sprint-001-mcp-implementation to origin as a normal new-branch/fast-forward push; no force push.",
+    "Set codex/sprint-001-mcp-implementation as default if needed for workflow_dispatch, then run the standard free GitHub Actions SQL validation workflow.",
+    "No merge to main, tag, or release.",
+    "Push sanitized branch without force to origin/codex/sprint-001-mcp-implementation.",
+    "Set codex/sprint-001-mcp-implementation as default on SalvadorAndrade/mcp-sqlserver if required for workflow_dispatch.",
+    "Dispatch and observe the manual SQL validation workflow on the standard free Ubuntu runner."
+  ],
+  "blockers": [],
+  "completed": [
+    "Verified the public SalvadorAndrade/mcp-sqlserver repository and pushed the sanitized branch by normal fast-forward; GitHub selected it as default. The SQL validation workflow ran against commit 9c8bb0b; post-validation documentation and context commits are prepared locally for the final normal push.",
+    "Scanned reachable local history for residual target corporate/project identity strings, private-key blocks, GitHub token patterns, and AWS access-key patterns; no matches were found. Demo placeholders remain illustrative, while workflow credentials are generated per-run and masked.",
+    "Normalized the manual workflow extension to .yaml after GitHub did not index the original .yml path; GitHub now lists the workflow as active.",
+    "Ran GitHub Actions workflow 47143539497 successfully on ubuntu-24.04.5 x86-64 in 49 seconds: npm ci, TypeScript build, SQL Server 2022 Developer initialization, MCP discovery of all 20 tools, representative SQL-backed tools, effective read access, denied INSERT, and unconditional resource cleanup.",
+    "Updated Spanish and English README, validation ledger, acceptance status, and SpecForge digest-bound evidence with actual results and limits.",
+    "Preserved the boundary: no merge, tag, or release was performed."
+  ],
+  "constraints": [
+    "Repository remains public. Additional budget USD 0.",
+    "No force push, merge to main, tag, or release without separate explicit authorization.",
+    "Do not treat the smoke run as individual verification of all 20 tools: only four tools executed against SQL.",
+    "Docker on macOS ARM64 remains unverified; SQL integration ran on ubuntu-24.04.5 x86-64.",
+    "SpecForge Core v0.1.0 remains unmodified."
+  ],
+  "created_at": "2026-12-03T16:00:12Z",
+  "evidence": [
+    {
+      "reference": ".specforge/readiness-evidence.json",
+      "summary": "Current digest-bound project, acceptance, workflow and validation evidence."
+    },
+    {
+      "reference": "docs/operations/validation-status.md",
+      "summary": "Run 47143539497 outcome, security/history scan, scope and limits."
+    },
+    {
+      "reference": "docs/planning/acceptance.md",
+      "summary": "Status of AC-001 through AC-007 with evidence and constraints."
+    },
+    {
+      "reference": ".github/workflows/sql-connection-smoke.yaml",
+      "summary": "Manual SQL Server 2022 workflow; successful run 47143539497."
+    },
+    {
+      "reference": "tests/sql-integration.test.ts",
+      "summary": "Bounded protocol integration check executed successfully against real SQL Server."
+    },
+    {
+      "reference": "src/demo/init.ts",
+      "summary": "Dedicated login bootstrap and confirmed INSERT denial."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "codex/sprint-001-mcp-implementation",
+    "context_commit": "8e948da9e64d5d69b0c5a0071d8246950734f0f7"
+  },
+  "handoff_id": "hof-daf01b1bdcd5",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "feb817778439b61ae2dd9dade11443692bef3c52e80f6762561cb258fddc6a4e"
+  },
+  "next_action": "Push the final checkpoint/handoff commit normally, then stop for independent review. Do not merge, tag, or release without separate authorization.",
+  "pending": [
+    "Publish the final validation documentation and refreshed SpecForge checkpoint/handoff by normal fast-forward to the authorized branch.",
+    "Independent review before any separately authorized merge or release.",
+    "Docker on macOS ARM64 and individual SQL execution of the other 16 registered tools remain unverified; these were outside the bounded smoke run."
+  ],
+  "project": {
+    "id": "mcp-sqlserver",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-sqlserver.git"
+  },
+  "recipient": {
+    "logical_id": "Architect and Product Owner",
+    "role": "reviewer"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "Codex",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-40e31d2cc4e6",
+    "sha256": "b65e8a6575f92c8a1c980dc2dededf14972942138f493db6a699f6a13ca9145a"
+  },
+  "task": "Independently review the Sprint 001 MCP SQL Server implementation and its successful bounded SQL validation; obtain separate authorization before merge or release."
+}

@@ -1,0 +1,270 @@
+{
+  "acceptance_refs": [
+    "AC-001",
+    "AC-002",
+    "AC-003",
+    "AC-004",
+    "AC-005",
+    "AC-006",
+    "AC-007"
+  ],
+  "authorized_scope": [
+    "Product Owner authorization on 2026-12-02: keep repository public and remove legacy corporate/project references from current files and complete local Git history.",
+    "Push sanitized codex/sprint-001-mcp-implementation to origin as a normal new-branch/fast-forward push; no force push.",
+    "Set codex/sprint-001-mcp-implementation as default if needed for workflow_dispatch, then run the standard free GitHub Actions SQL validation workflow.",
+    "No merge to main, tag, or release.",
+    "Push sanitized branch without force to origin/codex/sprint-001-mcp-implementation.",
+    "Set codex/sprint-001-mcp-implementation as default on SalvadorAndrade/mcp-sqlserver if required for workflow_dispatch.",
+    "Dispatch and observe the manual SQL validation workflow on the standard free Ubuntu runner."
+  ],
+  "blockers": [],
+  "changes": [
+    {
+      "path": ".github/workflows/sql-connection-smoke.yaml",
+      "summary": "Manual workflow filename normalized to .yaml so GitHub indexed it; the standard public x86-64 SQL validation run passed."
+    },
+    {
+      "path": "README.md",
+      "summary": "Spanish validation status updated with actual GitHub Actions SQL results and remaining limits."
+    },
+    {
+      "path": "README.en.md",
+      "summary": "English validation status updated equivalently with actual results and remaining limits."
+    },
+    {
+      "path": "docs/operations/validation-status.md",
+      "summary": "Recorded owner/public remote status, scan result, workflow run, actual SQL checks, cleanup and validation limits."
+    },
+    {
+      "path": "docs/planning/acceptance.md",
+      "summary": "Recorded completion evidence for AC-001 through AC-007 with remaining platform and per-tool limits."
+    },
+    {
+      "path": "docs/planning/sprints/sprint-001-implementation.md",
+      "summary": "Recorded successful SQL validation and independent-review boundary."
+    },
+    {
+      "path": ".specforge/acceptance-catalog.json",
+      "summary": "Refreshed digest-bound acceptance evidence after recording final acceptance results."
+    },
+    {
+      "path": ".specforge/readiness-evidence.json",
+      "summary": "Refreshed digest-bound evidence and added the actual validation ledger."
+    }
+  ],
+  "checkpoint_id": "chk-40e31d2cc4e6",
+  "constraints": [
+    "Keep SalvadorAndrade/mcp-sqlserver public; repository owner authorized publication of the sanitized branch and standard free GitHub Actions run.",
+    "Additional budget USD 0; no paid infrastructure or persistent services.",
+    "No force push, merge to main, tag, or release.",
+    "No sa runtime principal, broad database roles, arbitrary SQL, MCP write operation, or secret logging.",
+    "SQL validation claims are limited to the successful run and representative tools enumerated in the validation ledger.",
+    "SpecForge Core v0.1.0 remains unmodified."
+  ],
+  "created_at": "2026-12-03T16:00:06Z",
+  "decision_refs": [
+    "DC-001",
+    "DC-002",
+    "DC-003",
+    "DC-004"
+  ],
+  "evidence": [
+    {
+      "kind": "command",
+      "path": "docs/operations/validation-status.md",
+      "result": "passed",
+      "summary": "Verified SalvadorAndrade personal repository and public visibility. Initial sanitized branch push succeeded and GitHub selected it as default; final documentation/context commits are being prepared for a normal fast-forward push."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/validation-status.md",
+      "result": "passed",
+      "summary": "Reachable-history scan found no target organization/project identity strings, private key blocks, GitHub token patterns or AWS access-key patterns; .env.example holds fictitious placeholders and Actions credentials were generated per-run and masked."
+    },
+    {
+      "kind": "artifact",
+      "path": ".github/workflows/sql-connection-smoke.yaml",
+      "result": "passed",
+      "summary": "GitHub Actions run 47143539497 succeeded on ubuntu-24.04.5 x86-64 in 49 seconds; Node.js 24 install and strict TypeScript build passed, SQL Server 2022 Developer initialized, MCP discovered 20 tools, container/volume/network cleanup passed."
+    },
+    {
+      "kind": "test",
+      "path": "tests/sql-integration.test.ts",
+      "result": "passed",
+      "summary": "Run 47143539497 connected via MCP to SQL Server major version 16 Developer and successfully invoked get_server_info, inspect_schema, get_query_history with Query Store, and get_wait_statistics."
+    },
+    {
+      "kind": "test",
+      "path": "src/demo/init.ts",
+      "result": "passed",
+      "summary": "Run 47143539497 confirmed dedicated diagnostic login could connect/read and SQL Server denied the synthetic-table INSERT check."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/validation-status.md",
+      "result": "passed",
+      "summary": "G0-G2 evaluated after final evidence commit; G1/G2 remain review states according to SpecForge and no authorization/readiness grant is asserted."
+    }
+  ],
+  "git": {
+    "branch": "codex/sprint-001-mcp-implementation",
+    "context_commit": "8e948da9e64d5d69b0c5a0071d8246950734f0f7",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Publish the final validation documentation and SpecForge checkpoint/handoff with a normal fast-forward push. Then stop for independent review; do not merge, tag, or release without separate authorization.",
+  "non_persisted_information": [],
+  "objective": "Complete the approved read-only SQL Server MCP MVP, record the bounded real SQL validation, and preserve the independent-review boundary.",
+  "pending": [
+    {
+      "owner": "implementer",
+      "phase": "checkpoint publication",
+      "summary": "Push the final validation documentation and updated SpecForge checkpoint/handoff by normal fast-forward to the already authorized branch."
+    },
+    {
+      "owner": "product_owner",
+      "phase": "independent review",
+      "summary": "Review the completed branch and validation evidence before separately authorizing any merge or release action."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "mcp-sqlserver",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-sqlserver.git"
+  },
+  "references": [
+    {
+      "path": ".specforge/discovery/brief.json",
+      "purpose": "Resolved Discovery decisions and validation-host reclassification",
+      "sha256": "8cf66aba4400f6fbff553d1698a7b0a56120297571143950a3a00b7d11ce1cdd"
+    },
+    {
+      "path": ".specforge/project-manifest.json",
+      "purpose": "Canonical project identity and approved stack",
+      "sha256": "0ebc140a1f280648b5116894df61724e580f5c1da8cba47b8e89bec17f60edc4"
+    },
+    {
+      "path": ".specforge/readiness-profile.json",
+      "purpose": "Required implementation readiness controls",
+      "sha256": "68cbe12e96f436010ef856fd82fd745548fef98fd30cf54f16e6c97cff78f992"
+    },
+    {
+      "path": ".specforge/acceptance-catalog.json",
+      "purpose": "Digest-bound Sprint 001 acceptance references",
+      "sha256": "c5cbbbe517febaff9d2d3dc61fbfe52763914dd9b2e1ed691824c263dcfdc463"
+    },
+    {
+      "path": ".specforge/approvals/sprint-001-implementation.json",
+      "purpose": "Declared Sprint 001 scope authorization",
+      "sha256": "5867f1399f2af9a22aaaafe5611339213bab6ad61901f4d8ae51ba9abcd6fe97"
+    },
+    {
+      "path": ".specforge/approvals/sprint-001-stack.json",
+      "purpose": "Declared stack decision approval",
+      "sha256": "593ce6fc0ed12a053ab27408c8cab8b00cae052da7295adb549abec105974a30"
+    },
+    {
+      "path": "docs/planning/acceptance.md",
+      "purpose": "Acceptance criteria and execution status",
+      "sha256": "d828b3261b3632d09219e099392612f73b94d230ea6f26364a92ed5a5e312509"
+    },
+    {
+      "path": "docs/planning/sprints/sprint-000-discovery.md",
+      "purpose": "Resolved Discovery decisions",
+      "sha256": "f210ba4e15b13a5d7cc8c6d2eca77ad358e3ce52f3e16365cee96af79135628d"
+    },
+    {
+      "path": "docs/planning/sprints/sprint-001-implementation.md",
+      "purpose": "Sprint 001 scope, completed SQL validation and remaining review boundary",
+      "sha256": "b3c81410c353e713c82b663dd8c14598c89da88548db9fc3c4e47e58203d15fd"
+    },
+    {
+      "path": "docs/architecture/permissions.md",
+      "purpose": "SQL Server 2022 per-tool permission matrix",
+      "sha256": "81859807a435dcfb6947249a7ad505e7ba731299e55e36c165d43028c04b6411"
+    },
+    {
+      "path": "docs/operations/validation-status.md",
+      "purpose": "Executed and pending validation ledger",
+      "sha256": "eaec121a97d44f717d8eeb81cc6265da55ffb018490b645e6a1ae06a149ca82e"
+    },
+    {
+      "path": "README.md",
+      "purpose": "Spanish project and setup documentation",
+      "sha256": "b3ceadb02da3489d8c218082d834553e0424a86b17f146408833204ce34a69e6"
+    },
+    {
+      "path": "README.en.md",
+      "purpose": "English project and setup documentation",
+      "sha256": "5c088f316515e6dc63e083958c6787cf04211d46da7c1a8df7ef47acc6e3a5f5"
+    },
+    {
+      "path": "package.json",
+      "purpose": "Pinned application stack and scripts",
+      "sha256": "1f822a6a90b14d500abd4e71ec2a24b233219911e1b58640196e95e787e8f4f2"
+    },
+    {
+      "path": "package-lock.json",
+      "purpose": "Reproducible npm dependency lock",
+      "sha256": "aadf0d98acb5eb187b23e5dcf5e07463b34fde3f1454e6ed50cba96f75e234ae"
+    },
+    {
+      "path": "src/tools.ts",
+      "purpose": "Registered SQL-backed MCP tool implementations",
+      "sha256": "474f36f5a057c0068f4a77b65fdcdf890f907fee18ac4894458b468e70b00045"
+    },
+    {
+      "path": "src/demo/init.ts",
+      "purpose": "Synthetic demo database initializer and write-denial check",
+      "sha256": "3e2eee0f60d77dd687a0858c854e05a171b34a6f90151ffe442585e168a1dd97"
+    },
+    {
+      "path": "tests/mcp-discovery.test.ts",
+      "purpose": "MCP stdio discovery smoke test",
+      "sha256": "5b7176ec75be42a0265c263a4c6b10c58c385518f16f2ae72a773b203ccf27e2"
+    },
+    {
+      "path": "Dockerfile",
+      "purpose": "MCP container definition",
+      "sha256": "a18a5f51d7a3576d82a9fad49af82707fd8b7149df83acd65b31833c4a1604c1"
+    },
+    {
+      "path": "compose.yaml",
+      "purpose": "SQL Server demo orchestration",
+      "sha256": "ad369fa178082e50484956b2452529a3f1d0441d6be2d54b3678e0784ce079d3"
+    },
+    {
+      "path": ".specforge/readiness-evidence.json",
+      "purpose": "Digest-bound references for G2 implementation readiness evidence",
+      "sha256": "73110b3e6c02b103befa9ebb81909cdaf8fa1973843a1696ff105bf6d0a8a719"
+    },
+    {
+      "path": ".github/workflows/sql-connection-smoke.yaml",
+      "purpose": "Manual x86-64 SQL Server validation workflow; completed successfully in run 47143539497.",
+      "sha256": "fe2b48f91ee0f15f528fd9ebc3724a72476c55c793aec2aeb3fbc7df3cfdbc77"
+    },
+    {
+      "path": "tests/sql-integration.test.ts",
+      "purpose": "Bounded MCP-to-SQL integration smoke test; source typechecked, SQL execution pending.",
+      "sha256": "4b7da0ad0196aacb3e3697538a2fca2dd9faea8df5a9130103a06a27dbe3ef9d"
+    },
+    {
+      "path": "docs/approvals/sprint-001-authorization.md",
+      "purpose": "Owner authorization record and restrictions.",
+      "sha256": "545a9d6bdc3cb14239ed41d3dd0fca2b5b246da2c067d2755489e1b4feb17a48"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "sprint-001-implementation-codex-2026-12-01"
+  },
+  "sprint": {
+    "id": "S001",
+    "task_id": null
+  }
+}
