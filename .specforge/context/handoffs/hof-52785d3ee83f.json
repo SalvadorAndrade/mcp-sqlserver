@@ -1,0 +1,98 @@
+{
+  "allowed_operations": [
+    {
+      "authorization_ref": "docs/approvals/sprint-001-authorization.md",
+      "destination": "origin/codex/sprint-001-mcp-implementation",
+      "operation": "Push sanitized branch without force to origin/codex/sprint-001-mcp-implementation.",
+      "valid_until": null
+    },
+    {
+      "authorization_ref": "docs/approvals/sprint-001-authorization.md",
+      "destination": "SalvadorAndrade/mcp-sqlserver",
+      "operation": "Set codex/sprint-001-mcp-implementation as default on SalvadorAndrade/mcp-sqlserver if required for workflow_dispatch.",
+      "valid_until": null
+    },
+    {
+      "authorization_ref": "docs/approvals/sprint-001-authorization.md",
+      "destination": "SalvadorAndrade/mcp-sqlserver Actions",
+      "operation": "Dispatch and observe the manual SQL validation workflow on the standard free Ubuntu runner.",
+      "valid_until": null
+    }
+  ],
+  "authorized_scope": [
+    "Product Owner authorization on 2026-12-02: keep repository public and remove legacy corporate/project references from current files and complete local Git history.",
+    "Push sanitized codex/sprint-001-mcp-implementation to origin as a normal new-branch/fast-forward push; no force push.",
+    "Set codex/sprint-001-mcp-implementation as default if needed for workflow_dispatch, then run the standard free GitHub Actions SQL validation workflow.",
+    "No merge to main, tag, or release.",
+    "Push sanitized branch without force to origin/codex/sprint-001-mcp-implementation.",
+    "Set codex/sprint-001-mcp-implementation as default on SalvadorAndrade/mcp-sqlserver if required for workflow_dispatch.",
+    "Dispatch and observe the manual SQL validation workflow on the standard free Ubuntu runner."
+  ],
+  "blockers": [],
+  "completed": [
+    "Removed legacy project names from current Discovery and every reachable local history snapshot; rewrote author and committer identity to the owner personal GitHub noreply identity on both local branches.",
+    "Updated project visibility metadata to public and recorded the owner approval to push and run manual Actions; repository remains public.",
+    "Prepared SQL Server 2022 GitHub Actions workflow and one representative MCP integration smoke test with masked per-run credentials and unconditional cleanup.",
+    "Verified clean strict TypeScript build, MCP discovery of all 20 tools, integration test type-check, Compose syntax, SpecForge Discovery and Manifest, and zero matches in security/history scan."
+  ],
+  "constraints": [
+    "Repository stays public. User authorized a normal push to the empty origin and a standard free GitHub-hosted Ubuntu workflow.",
+    "No force push, merge to main, tag, or release.",
+    "Additional budget is USD 0.",
+    "Do not treat tool discovery or static review as SQL execution evidence.",
+    "SpecForge Core v0.1.0 remains unmodified."
+  ],
+  "created_at": "2026-12-03T15:02:37Z",
+  "evidence": [
+    {
+      "reference": ".specforge/readiness-evidence.json",
+      "summary": "Digest-bound current project, authorization, README, workflow, and implementation references."
+    },
+    {
+      "reference": "docs/operations/validation-status.md",
+      "summary": "Current public repository status, history/security scan and honest pending SQL validation ledger."
+    },
+    {
+      "reference": ".github/workflows/sql-connection-smoke.yml",
+      "summary": "Manual free standard Ubuntu workflow, not run yet."
+    },
+    {
+      "reference": "tests/sql-integration.test.ts",
+      "summary": "Representative real-engine MCP checks; not executed yet."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "codex/sprint-001-mcp-implementation",
+    "context_commit": "38510bc815e582ed2f9b8d403583896e790b8a3a"
+  },
+  "handoff_id": "hof-52785d3ee83f",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "e5a2a90d58dabd9f3e02f9ef47343c0f5bdf3e30234d2337c2b00914d71c674c"
+  },
+  "next_action": "Push sanitized branch; establish it as default if necessary; run the manual SQL validation workflow and update actual results; regenerate final checkpoint/handoff. Do not merge, tag or release.",
+  "pending": [
+    "Push sanitized branch to empty public origin with no force, make it default if needed, and dispatch the standard free Ubuntu workflow.",
+    "Record real SQL connection, get_server_info, effective read permissions and write-denial result; resolve only blocking defects.",
+    "Generate and publish the post-validation checkpoint/handoff; no merge, tag, or release."
+  ],
+  "project": {
+    "id": "mcp-sqlserver",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-sqlserver.git"
+  },
+  "recipient": {
+    "logical_id": "Architect and Product Owner",
+    "role": "reviewer"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "Codex",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-3765254c817b",
+    "sha256": "cafb82eb05cb050baa984f5d711378894a49a109785649480d7f7447437393b5"
+  },
+  "task": "Review Sprint 001 MCP SQL Server implementation and continue only with the explicitly recorded pending final validation and separate merge authorization."
+}
