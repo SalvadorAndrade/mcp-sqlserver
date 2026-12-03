@@ -65,7 +65,7 @@
     "purpose": "English installation, security, usage and validation documentation"
   },
   {
-    "path": ".github/workflows/sql-connection-smoke.yml",
+    "path": ".github/workflows/sql-connection-smoke.yaml",
     "sha256": "fe2b48f91ee0f15f528fd9ebc3724a72476c55c793aec2aeb3fbc7df3cfdbc77",
     "purpose": "Prepared manual SQL Server 2022 validation workflow; not yet run."
   },
