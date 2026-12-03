@@ -4,7 +4,7 @@
 
 **Branch:** `codex/sprint-001-mcp-implementation`.
 
-**Limit:** owner-authorized push of the sanitized branch is permitted to run final SQL validation. No merge to `main`, tag, or final release while mandatory validation/review remains pending.
+**Limit:** owner-authorized sanitized branch push and standard free GitHub Actions SQL validation completed. No merge to `main`, tag, or release without separate authorization.
 **Budget:** USD 0.
 
 ## Decisions recorded
@@ -28,6 +28,6 @@
 6. Complete Spanish/English portfolio documentation and visual identity without fabricated metrics or results.
 7. Generate SpecForge checkpoint/handoff and report incomplete gates accurately; stop for review before merge or publication.
 
-## Remaining validation dependency
+## Validation result and limits
 
-SQL Server container support is x86-64-only in Microsoft's Linux image. The current host is macOS ARM64 with Docker engine `aarch64`. Compose syntax and MCP protocol checks have been performed locally; no claim of a real SQL connection, `get_server_info`, or denied-write validation will be made without a compatible SQL Server 2022 test instance.
+GitHub Actions run [47143539497](https://github.com/SalvadorAndrade/mcp-sqlserver/actions/runs/47143539497) passed on Ubuntu 24.04.5 x86-64. It installed Node.js 24 dependencies, compiled TypeScript, initialized SQL Server 2022 Developer and the synthetic database, discovered all 20 MCP tools, executed `get_server_info`, `inspect_schema`, `get_query_history`, and `get_wait_statistics`, confirmed the dedicated principal's read access and denied `INSERT`, then removed the container, volume, and network. Docker on the developer's macOS ARM64 host remains unverified; 16 tools were registered but not individually exercised against SQL. The sprint is ready for independent review; merge, tag, and release remain unauthorized.

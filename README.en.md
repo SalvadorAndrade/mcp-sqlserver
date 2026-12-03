@@ -150,18 +150,19 @@ Do not use `sysadmin`, `sa`, `db_owner`, `db_datareader`, or `db_datawriter` as 
 
 | Validation | Status |
 |---|---|
-| Reproducible dependency install and lockfile | `npm ci` succeeded under Node.js 24.22.3. |
-| Strict TypeScript compilation | Successful under Node.js 24.22.3. |
-| stdio startup and discovery of all 20 tools | Passed with the official MCP client over stdio; startup was logged to stderr. |
-| Docker Compose syntax | Valid with fictional `.env.example` values; no container was built or started. |
-| Real connection and `get_server_info` | Pending a compatible SQL Server 2022 instance. |
-| Dedicated-user write denial | Implemented in demo bootstrap; pending execution on compatible SQL. |
-| SQL Server Docker on this Mac ARM64 | Not validated; the Linux SQL Server image requires x86-64. |
-| Manual SQL integration workflow on Ubuntu x86-64 | Published on the default branch; GitHub has not indexed it yet and it has not run. |
+| Reproducible dependency install and lockfile | `npm ci` passed locally and on the Ubuntu 24.04.5 x86-64 runner with Node.js 24. |
+| Strict TypeScript compilation | Passed locally and in the manual workflow. |
+| stdio startup and discovery of all 20 tools | Passed with the official MCP client; all 20 appeared in `tools/list`. |
+| SQL Server 2022 Developer and real connection | Passed in GitHub Actions; `get_server_info` confirmed major version 16 and Developer edition. |
+| MCP reads executed against SQL | `get_server_info`, `inspect_schema`, `get_query_history` (Query Store), and `get_wait_statistics` passed. |
+| Effective permissions and basic write denial | Passed: the dedicated user connected and read; SQL Server denied the check `INSERT`. |
+| Docker Compose and resource cleanup | Startup and initialization passed; the workflow removed the container, volume, and network. |
+| SQL Server Docker on this Mac ARM64 | Not validated; the real test ran on an x86-64 runner. |
+| Manual SQL integration workflow | Passed on Ubuntu 24.04.5 x86-64; [run 47143539497](https://github.com/SalvadorAndrade/mcp-sqlserver/actions/runs/47143539497). |
 
-No tool is reported as individually executed against SQL until real validation is complete. No benchmarks are published.
+The run exercised SQL for four representative tools. The other 16 tools were confirmed registered, but individual execution against SQL remains unverified. No benchmarks are published.
 
-The prepared integration check invokes `get_server_info`, schema inspection, Query Store history, and wait statistics through MCP. The initializer checks write denial using the dedicated login. The branch is published and is now the default, but GitHub Actions has not indexed the workflow yet, so it has not run. GitHub enables `workflow_dispatch` when the workflow file exists on the default branch.
+The check ran through `workflow_dispatch` on a standard free GitHub Actions runner. It generated per-run demo credentials, masked them in logs, and cleaned up temporary resources. Validation does not cover Docker on macOS ARM64 or constitute a per-tool test suite.
 
 ## Development
 

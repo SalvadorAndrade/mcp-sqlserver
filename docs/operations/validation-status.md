@@ -20,19 +20,20 @@ The connected GitHub account is SalvadorAndrade (personal account ID `6248842`),
 | SpecForge G0 | `READY` | No authorization grant is implied. |
 | SpecForge G1 | `NEEDS_REVIEW` | Approval declarations are syntactically valid; actor authenticity is unverified. |
 | SpecForge G2 | `NEEDS_REVIEW` | Acceptance/evidence checks pass; G1 and scope authorization require review. No readiness grant is asserted. |
-| Strict TypeScript build | Passed | Re-run after workflow/test additions with Node.js 24.22.3. The new integration test also passed a standalone strict TypeScript type-check. |
-| MCP stdio startup and discovery | Passed | Re-run after workflow/test additions; official MCP client discovered exactly 20 tools. This does not prove SQL execution. |
-| SQL integration workflow | Published, not yet indexed or run | Manual `workflow_dispatch`, standard `ubuntu-24.04` x86-64 runner, 15-minute timeout, temporary masked credentials, Compose SQL Server 2022 Developer, and unconditional container/volume cleanup. GitHub workflow list currently returns zero workflows and dispatch returns 404 although the file exists on the default branch. |
-| Workflow YAML syntax | Parsed locally | Ruby YAML parser accepted the file; `actionlint` is not installed, so no action-specific linter result is claimed. |
-| Docker Compose syntax | Passed | `docker compose --env-file .env.example config --quiet`; no image build or SQL engine execution. |
-| SQL bootstrap and write denial | Pending | The workflow runs the existing initializer, which creates the small demo and exits unsuccessfully if the dedicated login can write. It has not run against SQL Server. |
-| `get_server_info` over MCP | Pending | A new single integration smoke test exercises the real SQL engine and checks major version 16 / Developer edition. |
-| Effective database/server read permissions | Pending | The integration check exercises `VIEW DEFINITION`, `VIEW DATABASE PERFORMANCE STATE`, and `VIEW SERVER PERFORMANCE STATE` paths. No effective grants have yet been verified on an engine. |
-| Individual tool SQL execution | Not run | The integration check is deliberately limited to a few representative tools; registration is not per-tool verification. |
+| Strict TypeScript build | Passed | `npm ci` and `npm run build` passed on Ubuntu 24.04.5 x86-64 under Node.js 24 in run [47143539497](https://github.com/SalvadorAndrade/mcp-sqlserver/actions/runs/47143539497). |
+| MCP stdio discovery | Passed | Official MCP client discovered exactly 20 registered tools in the same integration run. |
+| SQL integration workflow | Passed | Manual workflow run completed successfully in 49 seconds, with 15-minute maximum timeout and unconditional cleanup. |
+| Real SQL Server connection | Passed | SQL Server 2022 Developer started in Compose; MCP `get_server_info` asserted major version 16 and Developer edition. |
+| Representative MCP SQL execution | Passed | `get_server_info`, `inspect_schema`, `get_query_history` (Query Store), and `get_wait_statistics` returned successful structured results. The remaining 16 tools were not individually executed. |
+| Dedicated principal / read permissions | Passed | Demo initializer connected and performed the SQL-backed read-only test. The write attempt was denied (SQL error 229 or 262 accepted by the smoke script). |
+| Workflow YAML syntax | Parsed locally and accepted by GitHub | Ruby YAML parser accepted the renamed `.yaml` workflow; GitHub indexed it as active. `actionlint` is not installed, so no action-specific linter result is claimed. |
+| Docker Compose and cleanup | Passed in workflow | SQL Server container initialized; cleanup step removed container, volume, and network. |
+| Docker SQL Server on macOS ARM64 | Pending | Real engine validation used the standard x86-64 GitHub-hosted runner; no local ARM64 container or emulation was tested. |
+| Individual tool SQL execution | Partial only | Four representative tools passed; registration of the other 16 does not constitute individual SQL verification. |
 
 ## Billing and execution decision
 
-GitHub documents standard GitHub-hosted runners as free for public repositories. This repository remains public by owner authorization, so the workflow uses the no-cost standard Ubuntu runner. The workflow has not yet been dispatched. GitHub requires the `workflow_dispatch` file to exist on the default branch. The remote was empty, so after pushing the sanitized branch, set it as default if GitHub does not do so automatically.
+The repository remains public by owner authorization. The standard Ubuntu x86-64 workflow completed without additional spend, using per-run masked demo credentials and removing its container, volume, and network. The repository default branch is `codex/sprint-001-mcp-implementation`. The `.yml` workflow filename was not indexed by GitHub in this new repository; changing only its extension to `.yaml` made it active. No merge, tag, or release was performed.
 
 ## Static review
 
@@ -42,8 +43,8 @@ GitHub documents standard GitHub-hosted runners as free for public repositories.
 - Plan-cache and DMV counters are described as volatile/cumulative; Query Store is the persisted historical source. Weighted averages use execution counts where runtime aggregates are combined.
 - The MCP exposes no arbitrary SQL entry point and no write tool. The demo initializer's DDL/DML is limited to creating and seeding the isolated demo, then checking that the diagnostic principal's `INSERT` is denied.
 - Database allowlisting filters MCP output but is not a SQL Server security boundary. `VIEW SERVER PERFORMANCE STATE` has instance-wide performance visibility and may expose metadata from multiple databases.
-- Git-tracked `.env.example` contains clearly fictitious demo credentials; `.gitignore` excludes actual `.env` files. The history was rewritten to remove legacy project names and organizational commit identity; commit authors now use the personal GitHub noreply identity. A scan of all 16 reachable commits and 585 historical blob snapshots found zero legacy-identity matches, private-key blocks, recognizable GitHub/AWS tokens, or non-demo literal credentials.
+- Git-tracked `.env.example` contains clearly fictitious demo credentials; `.gitignore` excludes actual `.env` files. The history was rewritten to remove legacy project names and organizational commit identity; commit authors use the personal GitHub noreply identity. The latest reachable-history scan found no target organizational identity strings, private-key blocks, GitHub token patterns, or AWS access-key patterns. Runtime workflow credentials were generated per run and masked in Actions logs.
 
 ## Next activity
 
-Local compile, protocol discovery, test type-check, workflow YAML parsing, and Compose syntax checks are complete. The initial authorized push succeeded. After GitHub indexes the workflow, dispatch it manually and preserve no-merge/no-tag/no-release restrictions. Sprint 001 remains **pending SQL validation** until it completes.
+Sprint 001's SQL integration validation passed on GitHub Actions run 47143539497. The remaining unverified environment item is SQL Server Docker on macOS ARM64; individual SQL execution of 16 registered tools is also outside this smoke test. Preserve no-merge/no-tag/no-release restrictions pending independent review.

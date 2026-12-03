@@ -21,7 +21,7 @@
   },
   {
     "path": "docs/planning/acceptance.md",
-    "sha256": "e1b10b3a83737ef51a6c8e52571c0e8af0cc2137fa13d65744160cef71992d0a",
+    "sha256": "d828b3261b3632d09219e099392612f73b94d230ea6f26364a92ed5a5e312509",
     "purpose": "Sprint 001 acceptance criteria and actual status"
   },
   {
@@ -56,23 +56,23 @@
   },
   {
     "path": "README.md",
-    "sha256": "a5cc9a1ae8615a5e0de1b0282500c2da7e500fc30e38b62840f368a79e3ea3ff",
+    "sha256": "b3ceadb02da3489d8c218082d834553e0424a86b17f146408833204ce34a69e6",
     "purpose": "Spanish installation, security, usage and validation documentation"
   },
   {
     "path": "README.en.md",
-    "sha256": "b416f525fe3a1e0570c22f73fbbe4108d91b0a81fb00e44f2678b76ed05b5197",
+    "sha256": "5c088f316515e6dc63e083958c6787cf04211d46da7c1a8df7ef47acc6e3a5f5",
     "purpose": "English installation, security, usage and validation documentation"
   },
   {
     "path": ".github/workflows/sql-connection-smoke.yaml",
     "sha256": "fe2b48f91ee0f15f528fd9ebc3724a72476c55c793aec2aeb3fbc7df3cfdbc77",
-    "purpose": "Prepared manual SQL Server 2022 validation workflow; not yet run."
+    "purpose": "Manual SQL Server 2022 validation workflow; successful run 47143539497."
   },
   {
     "path": "tests/sql-integration.test.ts",
     "sha256": "4b7da0ad0196aacb3e3697538a2fca2dd9faea8df5a9130103a06a27dbe3ef9d",
-    "purpose": "Prepared bounded MCP-to-SQL integration smoke test; not yet run against SQL Server."
+    "purpose": "Bounded MCP-to-SQL integration smoke test; passed against real SQL Server 2022 Developer in run 47143539497."
   },
   {
     "path": ".specforge/approvals/sprint-001-implementation.json",
@@ -83,5 +83,10 @@
     "path": "docs/approvals/sprint-001-authorization.md",
     "sha256": "545a9d6bdc3cb14239ed41d3dd0fca2b5b246da2c067d2755489e1b4feb17a48",
     "purpose": "Owner authorization history, including the 2026-12-02 public validation authorization."
+  },
+  {
+    "path": "docs/operations/validation-status.md",
+    "sha256": "eaec121a97d44f717d8eeb81cc6265da55ffb018490b645e6a1ae06a149ca82e",
+    "purpose": "Actual validation results, limits, and security/history scan outcome for run 47143539497."
   }
 ]

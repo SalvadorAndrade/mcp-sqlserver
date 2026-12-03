@@ -150,18 +150,19 @@ No usar `sysadmin`, `sa`, `db_owner`, `db_datareader` ni `db_datawriter` como id
 
 | Validación | Estado |
 |---|---|
-| Instalación reproducible y lockfile | `npm ci` correcta bajo Node.js 24.22.3. |
-| Compilación TypeScript strict | Correcta bajo Node.js 24.22.3. |
-| Inicio stdio y descubrimiento MCP de las 20 herramientas | Correctos mediante cliente MCP oficial sobre stdio; proceso registrado en stderr. |
-| Sintaxis de Docker Compose | Correcta con valores ficticios de `.env.example`; no se construyó ni inició ningún contenedor. |
-| Conexión real y `get_server_info` | Pendientes de instancia SQL Server 2022 compatible. |
-| Denegación básica de escritura del usuario dedicado | Implementada en bootstrap demo; pendiente de ejecución en SQL compatible. |
-| Docker SQL Server en este Mac ARM64 | No validado; imagen Linux de SQL Server requiere x86-64. |
-| Workflow manual de integración SQL en Ubuntu x86-64 | Publicado en la rama predeterminada; GitHub aún no lo indexa y no se ha ejecutado. |
+| Instalación reproducible y lockfile | `npm ci` pasó localmente y en el runner Ubuntu 24.04.5 x86-64 con Node.js 24. |
+| Compilación TypeScript strict | Pasó localmente y en el workflow manual. |
+| Inicio stdio y descubrimiento MCP de las 20 herramientas | Pasó con cliente MCP oficial; las 20 quedaron registradas y visibles en `tools/list`. |
+| SQL Server 2022 Developer y conexión real | Pasó en GitHub Actions; `get_server_info` confirmó versión principal 16 y edición Developer. |
+| Lecturas MCP ejecutadas contra SQL | Pasaron `get_server_info`, `inspect_schema`, `get_query_history` (Query Store) y `get_wait_statistics`. |
+| Permisos efectivos y denegación básica de escritura | Pasó: el usuario dedicado conectó y leyó; el `INSERT` de comprobación fue denegado por SQL Server. |
+| Docker Compose y limpieza de recursos | Pasaron el arranque y la inicialización; el workflow eliminó contenedor, volumen y red al terminar. |
+| Docker SQL Server en este Mac ARM64 | No validado; la prueba real se hizo en runner x86-64. |
+| Workflow manual de integración SQL | Pasó en Ubuntu 24.04.5 x86-64; [ejecución 47143539497](https://github.com/SalvadorAndrade/mcp-sqlserver/actions/runs/47143539497). |
 
-No se declara ninguna herramienta individual ejecutada contra un motor SQL hasta completar la validación real. No hay benchmarks publicados.
+La ejecución verificó SQL para cuatro herramientas representativas. El registro de las otras 16 herramientas fue comprobado, pero su ejecución individual contra SQL queda sin verificar. No hay benchmarks publicados.
 
-La prueba de integración preparada ejecuta `get_server_info`, inspección de esquema, lectura de Query Store y estadísticas de espera mediante MCP. El inicializador comprueba la denegación de escritura con el usuario dedicado. La rama ya se publicó y quedó como predeterminada, pero la API de GitHub Actions aún no reconoce el workflow; por ello no se ha ejecutado. GitHub habilita `workflow_dispatch` cuando el archivo existe en la rama predeterminada.
+La prueba se ejecutó mediante `workflow_dispatch` en un runner estándar gratuito de GitHub Actions. Generó credenciales demostrativas por ejecución, las enmascaró en los logs y completó la limpieza de recursos temporales. La validación no cubre Docker sobre macOS ARM64 ni constituye una suite por herramienta.
 
 ## Desarrollo
 
