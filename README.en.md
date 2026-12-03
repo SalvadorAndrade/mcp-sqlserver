@@ -157,11 +157,11 @@ Do not use `sysadmin`, `sa`, `db_owner`, `db_datareader`, or `db_datawriter` as 
 | Real connection and `get_server_info` | Pending a compatible SQL Server 2022 instance. |
 | Dedicated-user write denial | Implemented in demo bootstrap; pending execution on compatible SQL. |
 | SQL Server Docker on this Mac ARM64 | Not validated; the Linux SQL Server image requires x86-64. |
-| Manual SQL integration workflow on Ubuntu x86-64 | Prepared locally (`workflow_dispatch`); branch push and run are pending. |
+| Manual SQL integration workflow on Ubuntu x86-64 | Published on the default branch; GitHub has not indexed it yet and it has not run. |
 
 No tool is reported as individually executed against SQL until real validation is complete. No benchmarks are published.
 
-The prepared integration check invokes `get_server_info`, schema inspection, Query Store history, and wait statistics through MCP. The initializer checks write denial using the dedicated login. It has not run yet: the authorized push is pending, and the empty remote does not yet have a default branch containing this workflow. GitHub enables `workflow_dispatch` when the workflow file exists on the default branch.
+The prepared integration check invokes `get_server_info`, schema inspection, Query Store history, and wait statistics through MCP. The initializer checks write denial using the dedicated login. The branch is published and is now the default, but GitHub Actions has not indexed the workflow yet, so it has not run. GitHub enables `workflow_dispatch` when the workflow file exists on the default branch.
 
 ## Development
 

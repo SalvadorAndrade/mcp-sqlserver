@@ -157,11 +157,11 @@ No usar `sysadmin`, `sa`, `db_owner`, `db_datareader` ni `db_datawriter` como id
 | Conexión real y `get_server_info` | Pendientes de instancia SQL Server 2022 compatible. |
 | Denegación básica de escritura del usuario dedicado | Implementada en bootstrap demo; pendiente de ejecución en SQL compatible. |
 | Docker SQL Server en este Mac ARM64 | No validado; imagen Linux de SQL Server requiere x86-64. |
-| Workflow manual de integración SQL en Ubuntu x86-64 | Preparado localmente (`workflow_dispatch`); pendiente de publicar la rama y ejecutarlo. |
+| Workflow manual de integración SQL en Ubuntu x86-64 | Publicado en la rama predeterminada; GitHub aún no lo indexa y no se ha ejecutado. |
 
 No se declara ninguna herramienta individual ejecutada contra un motor SQL hasta completar la validación real. No hay benchmarks publicados.
 
-La prueba de integración preparada ejecuta `get_server_info`, inspección de esquema, lectura de Query Store y estadísticas de espera mediante MCP. El inicializador comprueba la denegación de escritura con el usuario dedicado. Aún no se ejecutó: el push autorizado está pendiente y el repositorio vacío todavía no tiene una rama predeterminada con este workflow. GitHub habilita `workflow_dispatch` cuando el archivo existe en la rama predeterminada.
+La prueba de integración preparada ejecuta `get_server_info`, inspección de esquema, lectura de Query Store y estadísticas de espera mediante MCP. El inicializador comprueba la denegación de escritura con el usuario dedicado. La rama ya se publicó y quedó como predeterminada, pero la API de GitHub Actions aún no reconoce el workflow; por ello no se ha ejecutado. GitHub habilita `workflow_dispatch` cuando el archivo existe en la rama predeterminada.
 
 ## Desarrollo
 

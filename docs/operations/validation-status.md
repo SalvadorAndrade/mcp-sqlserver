@@ -1,8 +1,8 @@
 # Operational and validation status
 
-As of 2026-12-02, Sprint 001 is prepared locally on `codex/sprint-001-mcp-implementation`. The repository owner authorized keeping it public, sanitizing/re-writing local history, pushing this branch, setting it as default if needed, and running the standard free GitHub Actions workflow. Push and workflow execution are pending.
+As of 2026-12-03, Sprint 001 is published on `codex/sprint-001-mcp-implementation`. The repository owner authorized keeping it public, sanitizing/re-writing local history, pushing this branch, setting it as default if needed, and running the standard free GitHub Actions workflow. The push succeeded and GitHub selected this branch as default.
 
-The connected GitHub account is SalvadorAndrade (personal account ID `6248842`), and GitHub confirms `SalvadorAndrade/mcp-sqlserver` is **public**. Local `origin` points to that repository. The remote was verified empty before publication, so no pull was run. No merge, tag, or release is authorized.
+The connected GitHub account is SalvadorAndrade (personal account ID `6248842`), and GitHub confirms `SalvadorAndrade/mcp-sqlserver` is **public**. Local `origin` points to that repository. The sanitized branch was pushed as a new ref with no force; GitHub reports the same head commit as local and this branch is now the default. The remote had no refs before publication, so no pull was run. No merge, tag, or release is authorized.
 
 ## Environment and dependencies
 
@@ -22,7 +22,7 @@ The connected GitHub account is SalvadorAndrade (personal account ID `6248842`),
 | SpecForge G2 | `NEEDS_REVIEW` | Acceptance/evidence checks pass; G1 and scope authorization require review. No readiness grant is asserted. |
 | Strict TypeScript build | Passed | Re-run after workflow/test additions with Node.js 24.22.3. The new integration test also passed a standalone strict TypeScript type-check. |
 | MCP stdio startup and discovery | Passed | Re-run after workflow/test additions; official MCP client discovered exactly 20 tools. This does not prove SQL execution. |
-| SQL integration workflow | Prepared locally; push/run pending | Manual `workflow_dispatch`, standard `ubuntu-24.04` x86-64 runner, 15-minute timeout, temporary masked credentials, Compose SQL Server 2022 Developer, and unconditional container/volume cleanup. |
+| SQL integration workflow | Published, not yet indexed or run | Manual `workflow_dispatch`, standard `ubuntu-24.04` x86-64 runner, 15-minute timeout, temporary masked credentials, Compose SQL Server 2022 Developer, and unconditional container/volume cleanup. GitHub workflow list currently returns zero workflows and dispatch returns 404 although the file exists on the default branch. |
 | Workflow YAML syntax | Parsed locally | Ruby YAML parser accepted the file; `actionlint` is not installed, so no action-specific linter result is claimed. |
 | Docker Compose syntax | Passed | `docker compose --env-file .env.example config --quiet`; no image build or SQL engine execution. |
 | SQL bootstrap and write denial | Pending | The workflow runs the existing initializer, which creates the small demo and exits unsuccessfully if the dedicated login can write. It has not run against SQL Server. |
@@ -46,4 +46,4 @@ GitHub documents standard GitHub-hosted runners as free for public repositories.
 
 ## Next activity
 
-Local compile, protocol discovery, test type-check, workflow YAML parsing, and Compose syntax checks are complete. Re-scan all reachable refs and metadata, regenerate the current SpecForge checkpoint/handoff, then push this sanitized branch and set it as default if needed. Dispatch the manual workflow and preserve no-merge/no-tag/no-release restrictions. Sprint 001 remains **pending SQL validation** until it completes.
+Local compile, protocol discovery, test type-check, workflow YAML parsing, and Compose syntax checks are complete. The initial authorized push succeeded. After GitHub indexes the workflow, dispatch it manually and preserve no-merge/no-tag/no-release restrictions. Sprint 001 remains **pending SQL validation** until it completes.
