@@ -44,9 +44,9 @@
     ]
   },
   "constraints": [
-      "The GitHub repository must remain private during development; do not publish or merge without explicit authorization.",
+      "Keep the repository public as authorized by the owner; do not merge, tag, or release without separate authorization.",
     "Use only original project code and dependencies with appropriate licenses.",
-      "Sprint 001 implementation was explicitly authorized by the Product Owner on 2026-12-01; do not push, merge, publish, tag or final-release without separate authorization.",
+      "Sprint 001 implementation and the sanitized branch push were explicitly authorized by the Product Owner; do not merge, tag, or final-release without separate authorization.",
     "No sa account for the MCP connection; runtime principal is dedicated and read-only through grants.",
     "Use a maximum of two sprints, subject to mandatory SpecForge gates; avoid unsupported profile/bootstrap workarounds.",
       "Implement on macOS ARM64 without emulator or complex OS changes; real SQL validation may later use a compatible test-only local or remote SQL Server instance.",
@@ -54,7 +54,7 @@
   ],
   "budget": {"additional_usd": 0},
   "assumptions": [
-    "The private repository URL supplied by the owner is the canonical project destination.",
+    "The owner-approved public repository URL is the canonical project destination.",
     "The target SQL Server generation for MVP is 2022; no 2017 compatibility claim is in scope unless separately approved.",
     "Query Store is explicitly enabled in the synthetic demo; production targets may have it disabled or unavailable.",
     "The approved 20 tools remain separate; get_top_queries ranks and get_query_statistics provides detail.",
