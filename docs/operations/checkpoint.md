@@ -4,11 +4,11 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-b4c9bd2cf7df` (schema 1.0).
-- Created (UTC): `2026-12-03T05:59:36Z`.
+- Checkpoint: `chk-2814e1efc76c` (schema 1.0).
+- Created (UTC): `2026-12-03T11:56:49Z`.
 - Project: `mcp-sqlserver`; repository: `https://github.com/SalvadorAndrade/mcp-sqlserver.git`.
-- Branch: `codex/sprint-001-mcp-implementation`; context commit: `520d84de7ee3fe0490e9ed2d79dbd2f64df95bd7`.
-- Working tree at capture: `dirty`.
+- Branch: `codex/sprint-001-mcp-implementation`; context commit: `041540b84a6acdadf3830154f3ccd1974b6d5a01`.
+- Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
@@ -51,7 +51,6 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - `README.md` — Recorded the manual workflow and exact pending validation/publication state in Spanish.
 - `README.en.md` — Recorded the manual workflow and exact pending validation/publication state in English.
 - `docs/operations/validation-status.md` — Updated remote visibility, ref state, cost constraint, static review and validation ledger.
-- At capture, unpersisted paths: `.specforge/context/checkpoints/chk-15cb2e5e7bec.json`, `.specforge/context/current.json`, `docs/operations/checkpoint.md`.
 
 ## Blockers and pending work
 
