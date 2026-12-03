@@ -4,10 +4,10 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-3765254c817b` (schema 1.0).
-- Created (UTC): `2026-12-03T15:02:31Z`.
+- Checkpoint: `chk-fab0cfaea05e` (schema 1.0).
+- Created (UTC): `2026-12-03T15:58:35Z`.
 - Project: `mcp-sqlserver`; repository: `https://github.com/SalvadorAndrade/mcp-sqlserver.git`.
-- Branch: `codex/sprint-001-mcp-implementation`; context commit: `38510bc815e582ed2f9b8d403583896e790b8a3a`.
+- Branch: `codex/sprint-001-mcp-implementation`; context commit: `dd808c3e0ff052d812858e39b2229426f934a182`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
@@ -16,7 +16,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 - Session: `sprint-001-implementation-codex-2026-12-01`; role: `implementer`.
 - Sprint/task: `S001` / `unspecified`.
-- Objective: Implement the approved lightweight read-only MCP server for Microsoft SQL Server and preserve accurate validation and review status.
+- Objective: Complete the approved read-only SQL Server MCP MVP, record the bounded real SQL validation, and preserve the independent-review boundary.
 
 ## Authorized scope and references
 
@@ -32,44 +32,41 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Evidence
 
-- [passed/command] GitHub personal owner/repository/visibility verified; sanitized branch is clean and remote has no refs before push. (`docs/operations/validation-status.md`)
-- [passed/command] History scan covered 16 reachable commits and 585 blob snapshots: no legacy identity, private-key, recognizable GitHub/AWS token or non-demo literal credential matches. (`docs/operations/validation-status.md`)
-- [passed/command] Node 24 strict TypeScript build, official MCP discovery (20 tools), integration-test strict type-check, Compose config and SpecForge Discovery/Manifest validation passed. (`docs/operations/validation-status.md`)
-- [informational/artifact] Manual ubuntu-24.04 SQL Server 2022 smoke workflow; not run yet. (`.github/workflows/sql-connection-smoke.yml`)
-- [pending/test] Real SQL connection, get_server_info, representative read permissions and write denial require the authorized GitHub Actions run. (`tests/sql-integration.test.ts`)
+- [passed/command] GitHub account SalvadorAndrade, public repository, default branch and remote ref verified; sanitized branch pushed without force and remote HEAD matched local. (`docs/operations/validation-status.md`)
+- [passed/command] Reachable-history scan found no target organization/project identity strings, private key blocks, GitHub token patterns or AWS access-key patterns; .env.example holds fictitious placeholders and Actions credentials were generated per-run and masked. (`docs/operations/validation-status.md`)
+- [passed/artifact] GitHub Actions run 47143539497 succeeded on ubuntu-24.04.5 x86-64 in 49 seconds; Node.js 24 install and strict TypeScript build passed, SQL Server 2022 Developer initialized, MCP discovered 20 tools, container/volume/network cleanup passed. (`.github/workflows/sql-connection-smoke.yaml`)
+- [passed/test] Run 47143539497 connected via MCP to SQL Server major version 16 Developer and successfully invoked get_server_info, inspect_schema, get_query_history with Query Store, and get_wait_statistics. (`tests/sql-integration.test.ts`)
+- [passed/test] Run 47143539497 confirmed dedicated diagnostic login could connect/read and SQL Server denied the synthetic-table INSERT check. (`src/demo/init.ts`)
+- [passed/command] G0-G2 evaluated after final evidence commit; G1/G2 remain review states according to SpecForge and no authorization/readiness grant is asserted. (`docs/operations/validation-status.md`)
 
 ## Changes and unpersisted information
 
-- `src` — Implemented 20 fixed-query, validated, read-only MCP tool handlers and shared SQL/config/result infrastructure.
-- `Dockerfile` — Added Node.js 24 MCP container image.
-- `compose.yaml` — Added SQL Server 2022 Developer demo, dependency-ordered initialization and MCP service.
-- `README.md` — Added Spanish portfolio README, tool catalog, setup, security and validation status.
-- `README.en.md` — Added equivalent English portfolio README.
-- `.specforge` — Recorded resolved Discovery decisions, declared approvals, readiness profile and acceptance catalog.
-- `.github/workflows/sql-connection-smoke.yml` — Added a manual x86-64 GitHub Actions SQL Server 2022 integration smoke workflow.
-- `tests/sql-integration.test.ts` — Added a bounded MCP protocol integration check for engine metadata and representative read permissions; not yet run against SQL.
-- `README.md` — Recorded the manual workflow and exact pending validation/publication state in Spanish.
-- `README.en.md` — Recorded the manual workflow and exact pending validation/publication state in English.
-- `docs/operations/validation-status.md` — Updated remote visibility, ref state, cost constraint, static review and validation ledger.
+- `.github/workflows/sql-connection-smoke.yaml` — Manual workflow filename normalized to .yaml so GitHub indexed it; the standard public x86-64 SQL validation run passed.
+- `README.md` — Spanish validation status updated with actual GitHub Actions SQL results and remaining limits.
+- `README.en.md` — English validation status updated equivalently with actual results and remaining limits.
+- `docs/operations/validation-status.md` — Recorded owner/public remote status, scan result, workflow run, actual SQL checks, cleanup and validation limits.
+- `docs/planning/acceptance.md` — Recorded completion evidence for AC-001 through AC-007 with remaining platform and per-tool limits.
+- `docs/planning/sprints/sprint-001-implementation.md` — Recorded successful SQL validation and independent-review boundary.
+- `.specforge/acceptance-catalog.json` — Refreshed digest-bound acceptance evidence after recording final acceptance results.
+- `.specforge/readiness-evidence.json` — Refreshed digest-bound evidence and added the actual validation ledger.
 
 ## Blockers and pending work
 
 - No active implementation blockers recorded.
-- Push the sanitized branch, set it default if GitHub does not, and dispatch the free ubuntu-24.04 SQL Server 2022 smoke workflow. (owner: implementer; phase: public validation)
-- Record real results, resolve only blocking connection/configuration/security issues, then publish updated SpecForge checkpoint and handoff. (owner: implementer; phase: after workflow)
-- No merge to main, tag, or release is authorized in this task. (owner: product_owner; phase: release)
+- Review the completed branch and validation evidence before separately authorizing any merge or release action. (owner: product_owner; phase: independent review)
 
 ## Constraints
 
-- Keep repository public; owner authorized public push and standard free GitHub-hosted Ubuntu Actions run; additional budget USD 0.
+- Keep SalvadorAndrade/mcp-sqlserver public; repository owner authorized publication of the sanitized branch and standard free GitHub Actions run.
+- Additional budget USD 0; no paid infrastructure or persistent services.
 - No force push, merge to main, tag, or release.
-- No sa runtime principal, broad DB roles, arbitrary SQL, DDL/DML tools, or secret logging.
-- Do not claim SQL validation until the manual workflow succeeds against its real SQL Server 2022 Developer container.
+- No sa runtime principal, broad database roles, arbitrary SQL, MCP write operation, or secret logging.
+- SQL validation claims are limited to the successful run and representative tools enumerated in the validation ledger.
 - SpecForge Core v0.1.0 remains unmodified.
 
 ## Next action
 
-Push this sanitized branch normally to the currently empty public origin, make it default if needed for workflow_dispatch, run the SQL validation workflow, update actual validation results, then regenerate/publish the final checkpoint and handoff. Do not merge, tag or release.
+Sprint 001 implementation and required SQL validation are complete. Stop for independent review; do not merge, tag, or release without separate authorization.
 
 ## Integrity and recovery
 
