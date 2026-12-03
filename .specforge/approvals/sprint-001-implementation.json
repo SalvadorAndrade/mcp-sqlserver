@@ -1,13 +1,24 @@
 {
   "schema_version": "1.0.0",
   "approval_id": "approval-mcp-sql-sprint-001-implementation",
-  "declared_by": {"actor": "Salvador Martínez Andrade", "role": "product_owner"},
-  "action": "scope.local_implementation",
-  "scope": ["project:mcp-sql-mvp-001", "activity:implementation"],
+  "declared_by": {
+    "actor": "Salvador Martínez Andrade",
+    "role": "product_owner"
+  },
+  "action": "scope.local_implementation_and_public_validation",
+  "scope": [
+    "project:mcp-sql-mvp-001",
+    "activity:implementation",
+    "activity:push_sanitized_branch",
+    "activity:github_actions_workflow_dispatch"
+  ],
   "destination": "repository-root",
-  "budget": {"currency": "USD", "amount": 0},
+  "budget": {
+    "currency": "USD",
+    "amount": 0
+  },
   "source_reference": "docs/approvals/sprint-001-authorization.md",
-  "valid_from": "2026-12-01T06:39:08Z",
+  "valid_from": "2026-12-03T04:38:10Z",
   "authenticity": "not_verified",
   "effective_permission": "not_verified"
 }

@@ -1,12 +1,12 @@
 [
   {
     "path": ".specforge/discovery/brief.json",
-    "sha256": "2b9eb6103f03821ad5e42b2e6aebfde612d25c83649a18a338540ebf79e53182",
+    "sha256": "8cf66aba4400f6fbff553d1698a7b0a56120297571143950a3a00b7d11ce1cdd",
     "purpose": "Resolved Discovery and approved scope"
   },
   {
     "path": ".specforge/project-manifest.json",
-    "sha256": "075e639fb6a63afeb7b72f8160381529817392fb72aa86aa40f79542d7f22062",
+    "sha256": "0ebc140a1f280648b5116894df61724e580f5c1da8cba47b8e89bec17f60edc4",
     "purpose": "Validated project and stack manifest"
   },
   {
@@ -56,12 +56,12 @@
   },
   {
     "path": "README.md",
-    "sha256": "8157270c491f5631949baa820d1ab7d3e5b17cf647ccb69422db78c366f9accf",
+    "sha256": "a5cc9a1ae8615a5e0de1b0282500c2da7e500fc30e38b62840f368a79e3ea3ff",
     "purpose": "Spanish installation, security, usage and validation documentation"
   },
   {
     "path": "README.en.md",
-    "sha256": "9f166f918a266a045874e50fb876bb3a9cb94d43155b49555e4f5a4797024f3a",
+    "sha256": "b416f525fe3a1e0570c22f73fbbe4108d91b0a81fb00e44f2678b76ed05b5197",
     "purpose": "English installation, security, usage and validation documentation"
   },
   {
@@ -73,5 +73,15 @@
     "path": "tests/sql-integration.test.ts",
     "sha256": "4b7da0ad0196aacb3e3697538a2fca2dd9faea8df5a9130103a06a27dbe3ef9d",
     "purpose": "Prepared bounded MCP-to-SQL integration smoke test; not yet run against SQL Server."
+  },
+  {
+    "path": ".specforge/approvals/sprint-001-implementation.json",
+    "sha256": "28787fb6f2a0e52f56f78223b223ff7a59eacd382fb1b52738baaac7c7ecba63",
+    "purpose": "Owner approval update for sanitized public branch push and manual free Actions validation."
+  },
+  {
+    "path": "docs/approvals/sprint-001-authorization.md",
+    "sha256": "545a9d6bdc3cb14239ed41d3dd0fca2b5b246da2c067d2755489e1b4feb17a48",
+    "purpose": "Owner authorization history, including the 2026-12-02 public validation authorization."
   }
 ]

@@ -1,8 +1,8 @@
 # Operational and validation status
 
-As of 2026-12-02, Sprint 001 is implemented locally on `codex/sprint-001-mcp-implementation`. The final branch HEAD and SpecForge checkpoint/handoff are recorded in the local checkpoint and handoff artifacts. Restore and context audit passed at the last clean snapshot; the handoff was valid.
+As of 2026-12-02, Sprint 001 is prepared locally on `codex/sprint-001-mcp-implementation`. The repository owner authorized keeping it public, sanitizing/re-writing local history, pushing this branch, setting it as default if needed, and running the standard free GitHub Actions workflow. Push and workflow execution are pending.
 
-The connected GitHub account is SalvadorAndrade (personal account ID `6248842`), and GitHub confirms `SalvadorAndrade/mcp-sqlserver` is currently **public** and empty (size 0, no branches). Local `origin` points to that repository. `git ls-remote --heads origin` returned no refs; no pull was run. No push, visibility change, merge, tag, release, or workflow run was performed.
+The connected GitHub account is SalvadorAndrade (personal account ID `6248842`), and GitHub confirms `SalvadorAndrade/mcp-sqlserver` is **public**. Local `origin` points to that repository. The remote was verified empty before publication, so no pull was run. No merge, tag, or release is authorized.
 
 ## Environment and dependencies
 
@@ -22,7 +22,7 @@ The connected GitHub account is SalvadorAndrade (personal account ID `6248842`),
 | SpecForge G2 | `NEEDS_REVIEW` | Acceptance/evidence checks pass; G1 and scope authorization require review. No readiness grant is asserted. |
 | Strict TypeScript build | Passed | Re-run after workflow/test additions with Node.js 24.22.3. The new integration test also passed a standalone strict TypeScript type-check. |
 | MCP stdio startup and discovery | Passed | Re-run after workflow/test additions; official MCP client discovered exactly 20 tools. This does not prove SQL execution. |
-| SQL integration workflow | Prepared locally; not pushed or run | Manual `workflow_dispatch`, standard `ubuntu-24.04` x86-64 runner, 15-minute timeout, temporary masked credentials, Compose SQL Server 2022 Developer, and unconditional container/volume cleanup. |
+| SQL integration workflow | Prepared locally; push/run pending | Manual `workflow_dispatch`, standard `ubuntu-24.04` x86-64 runner, 15-minute timeout, temporary masked credentials, Compose SQL Server 2022 Developer, and unconditional container/volume cleanup. |
 | Workflow YAML syntax | Parsed locally | Ruby YAML parser accepted the file; `actionlint` is not installed, so no action-specific linter result is claimed. |
 | Docker Compose syntax | Passed | `docker compose --env-file .env.example config --quiet`; no image build or SQL engine execution. |
 | SQL bootstrap and write denial | Pending | The workflow runs the existing initializer, which creates the small demo and exits unsuccessfully if the dedicated login can write. It has not run against SQL Server. |
@@ -32,7 +32,7 @@ The connected GitHub account is SalvadorAndrade (personal account ID `6248842`),
 
 ## Billing and execution decision
 
-GitHub documents standard GitHub-hosted runners as free for public repositories. For private repositories, standard runner usage draws from a plan-dependent included compute allowance and can incur charges beyond it. The account plan, remaining allowance, and billing safeguards are not available to this local audit, so USD 0 cannot be guaranteed for a private run. The workflow was not dispatched. Do not push while the repository remains public; obtain authorization to make it private and confirm the Actions allowance before running it. GitHub also requires the `workflow_dispatch` file to exist on the default branch. The repository currently has no remote branches; review how the first private push will establish the default branch before expecting the Actions button to be available.
+GitHub documents standard GitHub-hosted runners as free for public repositories. This repository remains public by owner authorization, so the workflow uses the no-cost standard Ubuntu runner. The workflow has not yet been dispatched. GitHub requires the `workflow_dispatch` file to exist on the default branch. The remote was empty, so after pushing the sanitized branch, set it as default if GitHub does not do so automatically.
 
 ## Static review
 
@@ -42,8 +42,8 @@ GitHub documents standard GitHub-hosted runners as free for public repositories.
 - Plan-cache and DMV counters are described as volatile/cumulative; Query Store is the persisted historical source. Weighted averages use execution counts where runtime aggregates are combined.
 - The MCP exposes no arbitrary SQL entry point and no write tool. The demo initializer's DDL/DML is limited to creating and seeding the isolated demo, then checking that the diagnostic principal's `INSERT` is denied.
 - Database allowlisting filters MCP output but is not a SQL Server security boundary. `VIEW SERVER PERFORMANCE STATE` has instance-wide performance visibility and may expose metadata from multiple databases.
-- Git-tracked `.env.example` contains clearly fictitious demo credentials; `.gitignore` excludes actual `.env` files. A scan of all local commit snapshots found no private-key blocks, recognizable GitHub/AWS tokens, or non-demo literal credentials; it did identify the intentionally fictitious smoke-test password string. One prior Discovery exclusion sentence names unrelated business projects; this is policy text, not code, credentials, or integration material. Review that historical text before publication if all such names must be absent.
+- Git-tracked `.env.example` contains clearly fictitious demo credentials; `.gitignore` excludes actual `.env` files. The history was rewritten to remove legacy project names and organizational commit identity; commit authors now use the personal GitHub noreply identity. A scan of all 16 reachable commits and 585 historical blob snapshots found zero legacy-identity matches, private-key blocks, recognizable GitHub/AWS tokens, or non-demo literal credentials.
 
 ## Next activity
 
-Local compile, protocol discovery, test type-check, workflow YAML parsing, and Compose syntax checks are complete. Stop for independent review and explicit authorization to change the repository to private and push the branch. Only after confirming zero-cost private Actions eligibility and placing the workflow on the default branch should it be dispatched. Sprint 001 remains **pending SQL validation**.
+Local compile, protocol discovery, test type-check, workflow YAML parsing, and Compose syntax checks are complete. Re-scan all reachable refs and metadata, regenerate the current SpecForge checkpoint/handoff, then push this sanitized branch and set it as default if needed. Dispatch the manual workflow and preserve no-merge/no-tag/no-release restrictions. Sprint 001 remains **pending SQL validation** until it completes.

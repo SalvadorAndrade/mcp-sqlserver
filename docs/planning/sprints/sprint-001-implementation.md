@@ -4,7 +4,7 @@
 
 **Branch:** `codex/sprint-001-mcp-implementation`.
 
-**Limit:** no push, merge, tag, public release, or final release while SQL validation remains pending.
+**Limit:** owner-authorized push of the sanitized branch is permitted to run final SQL validation. No merge to `main`, tag, or final release while mandatory validation/review remains pending.
 **Budget:** USD 0.
 
 ## Decisions recorded

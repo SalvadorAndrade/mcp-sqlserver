@@ -9,7 +9,7 @@
     "type": "cli",
     "maturity": "mvp",
     "risk_classification": "high",
-    "visibility": "private"
+    "visibility": "public"
   },
   "requirements": {
     "functional": [
@@ -40,7 +40,7 @@
     ],
     "exclusions": [
       "Arbitrary SQL, write tools, DDL/DML, dashboard, HTTP transport, frontend, external AI APIs, secondary database, custom historical collectors, alerts, permanent infrastructure, exhaustive benchmarks, broad compatibility matrix, shared library, complex CI/CD.",
-      "Publishing the repository, merging to main, creating a tag/final release before mandatory validation, or claiming compatibility/results not actually tested."
+      "Merging to main, creating a tag/final release before mandatory validation, or claiming compatibility/results not actually tested."
     ]
   },
   "constraints": [

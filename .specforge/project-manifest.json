@@ -10,7 +10,7 @@
     "objective": "Servidor MCP stdio, seguro y de solo lectura, para observabilidad, diagnóstico, análisis histórico y optimización de consultas en Microsoft SQL Server.",
     "state": "active",
     "risk_classification": "high",
-    "visibility": "private"
+    "visibility": "public"
   },
   "stack": {"status": "approved", "language": "TypeScript strict / Node.js 24", "framework": "SDK oficial MCP TypeScript v2, Zod 4, mssql/Tedious", "database": "Microsoft SQL Server 2022 Developer para demo", "approval_reference": ".specforge/approvals/sprint-001-stack.json"},
   "deployment": {"status": "proposed", "target": "local", "provider": "Docker Compose (demo)"},
